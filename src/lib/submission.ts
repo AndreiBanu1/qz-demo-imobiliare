@@ -39,7 +39,7 @@ const fail = (status: number, error: ErrorCode) => json(status, { error });
 
 class TooLarge extends Error {}
 
-async function readCapped(body: ReadableStream<Uint8Array>, cap: number): Promise<Uint8Array> {
+async function readCapped(body: ReadableStream<Uint8Array>, cap: number): Promise<Uint8Array<ArrayBuffer>> {
   const reader = body.getReader();
   const chunks: Uint8Array[] = [];
   let total = 0;

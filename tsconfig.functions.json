@@ -22,7 +22,7 @@
   },
   "include": [
     "functions",
-    "src/lib",
+    "src/lib/submission.ts",
     "src/core",
     "src/data"
   ]

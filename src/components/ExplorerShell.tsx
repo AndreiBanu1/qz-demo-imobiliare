@@ -1,0 +1,233 @@
+// The explorer (spec §7): the overview picture, the buttons that drive the selection, the floor plan and the
+// apartment card, and the lazily loaded 3D view. Everything here works without the 3D: the buttons and the plan
+// are the 2D path (spec §7.5). The 3D chunk is reached only through the dynamic import() below.
+import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { Link } from "react-router-dom";
+import { countLabel, floorLabel, floorName, formatArea, roomsLabel, statusLabel } from "@/core/format";
+import type { BlockId } from "@/core/types";
+import { BLOCKS } from "@/data/geometry";
+import { apartmentById, apartments, apartmentsOn, floorsOf } from "@/data/inventory";
+import { useHydrated, useScene } from "@/hooks/use-url-state";
+import { hasWebGL, prefersReducedMotion, shouldAutoLoad, whenIdle } from "@/lib/webgl";
+import type { Explorer3DProps, SceneApi } from "@/lib/scene-contract";
+import { site } from "@/config/site";
+import { blockPath } from "@/config/pages";
+import { copy } from "@/copy";
+import { FloorPlanSvg } from "./plans";
+import { ApartmentCard } from "./apartment-card";
+import { Legend } from "./status";
+
+type Mode = "poster" | "loading" | "ready" | "failed";
+
+declare global {
+  interface Window {
+    __scene?: { api: SceneApi | null; state: unknown; mode: Mode; matches: string[] };
+  }
+}
+
+const Icon = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+
+const CANVAS_LABEL =
+  "Model 3D al ansamblului Dealul Teilor, cu blocurile A, B și C. Folosește butoanele de sub model sau lista de apartamente pentru aceleași informații.";
+
+export default function ExplorerShell({ matches }: { matches: Set<string> }) {
+  const hydrated = useHydrated();
+  const [state, dispatch] = useScene();
+  const [mode, setMode] = useState<Mode>("poster");
+  const [webgl, setWebgl] = useState<boolean | null>(null);
+  const [Scene, setScene] = useState<ComponentType<Explorer3DProps> | null>(null);
+  const api = useRef<SceneApi | null>(null);
+  const reducedMotion = useMemo(() => (hydrated ? prefersReducedMotion() : false), [hydrated]);
+
+  const load = () => {
+    if (Scene || mode === "loading") return;
+    setMode("loading");
+    import("@/three/scene3d")
+      .then((m) => setScene(() => m.default))
+      .catch((e) => {
+        console.error(e);
+        setMode("failed");
+      });
+  };
+
+  useEffect(() => {
+    if (!hydrated) return;
+    const ok = hasWebGL();
+    setWebgl(ok);
+    if (!ok) return;
+    if (shouldAutoLoad((q) => window.matchMedia(q).matches, ok)) return whenIdle(load);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hydrated]);
+
+  useEffect(() => {
+    if (!site.sceneHook) return;
+    window.__scene = { api: api.current, state, mode, matches: [...matches] };
+  }, [state, mode, matches]);
+
+  const count = (pred: (id: string) => boolean) => apartments.filter((a) => pred(a.id) && matches.has(a.id)).length;
+  const selected = state.apartment ? apartmentById(state.apartment) : undefined;
+
+  const announcement = (() => {
+    if (selected) return `Apartament ${selected.id}, ${roomsLabel(selected.rooms).toLowerCase()}, ${formatArea(selected.usableArea)}, ${statusLabel(selected.status).toLowerCase()}.`;
+    if (state.block && state.floor !== null) {
+      const on = apartmentsOn(state.block, state.floor);
+      return `Bloc ${state.block}, ${floorName(state.floor)}: ${countLabel(on.filter((a) => matches.has(a.id)).length, "apartament potrivit", "apartamente potrivite")} din ${on.length}.`;
+    }
+    if (state.block) {
+      const total = apartments.filter((a) => a.block === state.block).length;
+      return `Bloc ${state.block}: ${countLabel(count((id) => id.startsWith(`${state.block}-`)), "apartament potrivit", "apartamente potrivite")} din ${total}.`;
+    }
+    return `Ansamblul ${site.project}: ${countLabel(matches.size, "apartament potrivit", "apartamente potrivite")} în trei blocuri.`;
+  })();
+
+  const show3d = mode === "ready";
+  const sceneReady = () => {
+    setMode("ready");
+  };
+
+  return (
+    <section aria-labelledby="explorer-title" className="space-y-4">
+      <h2 id="explorer-title" className="sr-only">
+        Explorează ansamblul
+      </h2>
+      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-ink-100 bg-[#e9edf3]" data-mode={mode}>
+        <picture>
+          <source type="image/webp" srcSet="/model/ansamblu-800.webp 800w, /model/ansamblu-1600.webp 1600w" sizes="(min-width: 1024px) 60vw, 100vw" />
+          <img
+            src="/model/ansamblu-800.webp"
+            alt="Vedere de ansamblu a celor trei blocuri, A, B și C"
+            width={1600}
+            height={1000}
+            fetchPriority="high"
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${show3d ? "opacity-0" : "opacity-100"}`}
+          />
+        </picture>
+        {Scene && (
+          <div className={`absolute inset-0 transition-opacity duration-500 ${show3d ? "opacity-100" : "opacity-0"}`}>
+            <Scene
+              state={state}
+              dispatch={dispatch}
+              matches={matches}
+              reducedMotion={reducedMotion}
+              onReady={sceneReady}
+              onError={() => setMode("failed")}
+              onApi={(a) => {
+                api.current = a;
+                if (site.sceneHook && window.__scene) window.__scene.api = a;
+              }}
+              label={CANVAS_LABEL}
+            />
+          </div>
+        )}
+        {!show3d && (
+          <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 bg-gradient-to-t from-ink-900/70 to-transparent p-3 pt-10">
+            {mode === "failed" || webgl === false ? (
+              <p className="rounded-lg bg-white/95 px-3 py-2 text-sm text-ink-900" role="status">
+                {copy.fallback3d}{" "}
+                <Link to="/apartamente" className="link">
+                  Lista apartamentelor
+                </Link>{" "}
+                ·{" "}
+                <Link to={blockPath("A")} className="link">
+                  Planurile etajelor
+                </Link>
+              </p>
+            ) : mode === "loading" ? (
+              <p className="rounded-full bg-white/95 px-4 py-2 text-sm font-medium text-ink-900" role="status">
+                {copy.loading3d}
+              </p>
+            ) : (
+              webgl && (
+                <button type="button" className="btn-primary" onClick={load}>
+                  {copy.load3d}
+                </button>
+              )
+            )}
+          </div>
+        )}
+        {show3d && (
+          <div className="absolute right-3 top-3 flex flex-col gap-1.5" role="group" aria-label="Controale model">
+            <button type="button" className="chip h-11 w-11 bg-white/95 p-0" aria-label="Rotește la stânga" onClick={() => api.current?.rotate(-30)}>
+              <Icon d="M4 4v6h6M4.5 15a8 8 0 1 0 1.9-8.3L4 10" />
+            </button>
+            <button type="button" className="chip h-11 w-11 bg-white/95 p-0" aria-label="Rotește la dreapta" onClick={() => api.current?.rotate(30)}>
+              <Icon d="M20 4v6h-6M19.5 15a8 8 0 1 1-1.9-8.3L20 10" />
+            </button>
+            <button type="button" className="chip h-11 w-11 bg-white/95 p-0" aria-label="Apropie" onClick={() => api.current?.zoom(0.8)}>
+              <Icon d="M12 5v14M5 12h14" />
+            </button>
+            <button type="button" className="chip h-11 w-11 bg-white/95 p-0" aria-label="Depărtează" onClick={() => api.current?.zoom(1.25)}>
+              <Icon d="M5 12h14" />
+            </button>
+            <button type="button" className="chip h-11 w-11 bg-white/95 p-0" aria-label="Vederea inițială" onClick={() => api.current?.resetView()}>
+              <Icon d="M4 11 12 4l8 7M6 10v10h12V10" />
+            </button>
+          </div>
+        )}
+      </div>
+
+      <p className="sr-only" aria-live="polite" data-testid="scene-live">
+        {hydrated ? announcement : ""}
+      </p>
+
+      <nav aria-label="Alege blocul" className="flex flex-wrap items-center gap-2">
+        <button type="button" className="chip" aria-pressed={state.block === null} onClick={() => dispatch({ type: "reset" })}>
+          Ansamblu
+        </button>
+        {BLOCKS.map((b) => (
+          <button key={b.id} type="button" className="chip" aria-pressed={state.block === b.id} onClick={() => dispatch({ type: "block", block: b.id as BlockId })}>
+            Bloc {b.id}
+            <span className="ml-1.5 text-xs opacity-80">· {count((id) => id.startsWith(`${b.id}-`))} potrivite</span>
+          </button>
+        ))}
+        <Link to="/apartamente" className="link ml-auto py-2 text-sm">
+          Listă 2D
+        </Link>
+      </nav>
+
+      {state.block && (
+        <nav aria-label={`Etajele blocului ${state.block}`} className="flex flex-wrap items-center gap-1.5">
+          <span className="mr-1 text-sm font-semibold">Etaj</span>
+          {floorsOf(state.block).map((f) => (
+            <button
+              key={f}
+              type="button"
+              className="chip min-w-11 px-0"
+              aria-pressed={state.floor === f}
+              aria-label={`Etaj ${floorLabel(f)}, ${countLabel(apartmentsOn(state.block!, f).filter((a) => matches.has(a.id)).length, "potrivit", "potrivite")}`}
+              onClick={() => dispatch({ type: "floor", floor: f })}
+            >
+              {floorLabel(f)}
+            </button>
+          ))}
+          <button type="button" className="link ml-2 py-2 text-sm" onClick={() => dispatch({ type: "back" })}>
+            Înapoi
+          </button>
+        </nav>
+      )}
+
+      {state.block && state.floor !== null && (
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_280px]">
+          <div className="card p-3">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-lg font-semibold">
+                Bloc {state.block}, {floorName(state.floor)}
+              </h3>
+              <Legend />
+            </div>
+            <FloorPlanSvg block={state.block} floor={state.floor} matches={matches} highlight={state.apartment} onPick={(id) => dispatch({ type: "apartment", id })} />
+          </div>
+          {selected ? (
+            <ApartmentCard a={selected} />
+          ) : (
+            <p className="card p-4 text-sm text-ink-800">Alege un apartament pe plan ca să-i vezi detaliile.</p>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}

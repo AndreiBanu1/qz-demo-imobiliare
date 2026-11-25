@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:full": "([ -f .dev.vars ] || cp .dev.vars.example .dev.vars) && npm run build && wrangler pages dev dist --port 8789",
+    "dev:full": "npm run build:test && npm run serve",
     "build": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.functions.json && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/verify-seo.mjs && node scripts/check-budget.mjs",
+    "build:test": "VITE_SCENE_HOOK=1 npm run build",
+    "serve": "([ -f .dev.vars ] || cp .dev.vars.example .dev.vars) && wrangler pages dev dist --port 8789",
     "inventory": "vite-node scripts/build-inventory.ts",
     "poster": "node scripts/render-poster.mjs",
     "test": "vitest run",
