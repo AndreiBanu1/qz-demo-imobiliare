@@ -3,11 +3,14 @@ import type { Compass, Rooms, Status } from "./types";
 // Fixed formatting, not Intl with the visitor's locale: prerendered HTML must not depend on the browser (spec §4).
 const thousands = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
-/** 128500 → "128.500 €" */
-export const formatPrice = (n: number): string => `${thousands(n)} €`;
+// A no-break space keeps the number and its unit on one line.
+const NBSP = "\u00a0";
 
-/** 54.2 → "54,20 m²" */
-export const formatArea = (n: number): string => `${n.toFixed(2).replace(".", ",")} m²`;
+/** 128500 → "128.500 €" (with a no-break space) */
+export const formatPrice = (n: number): string => `${thousands(n)}${NBSP}€`;
+
+/** 54.2 → "54,20 m²" (with a no-break space) */
+export const formatArea = (n: number): string => `${n.toFixed(2).replace(".", ",")}${NBSP}m²`;
 
 export const floorLabel = (f: number): string => (f === 0 ? "P" : String(f));
 export const floorName = (f: number): string => (f === 0 ? "parter" : `etajul ${f}`);

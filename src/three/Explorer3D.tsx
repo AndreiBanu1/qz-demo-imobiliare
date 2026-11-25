@@ -218,6 +218,12 @@ function Rig({ state, reducedMotion, onApi, onReady, labelAnchors, onLabels }: {
     const onStart = () => (goal.current = null);
     controls.addEventListener("change", onChange);
     controls.addEventListener("start", onStart);
+    // A plain mouse wheel scrolls the page; only Ctrl/⌘ + wheel (and trackpad pinch, which sends ctrlKey) zooms.
+    // Captured before OrbitControls sees it, so the page never gets stuck on the canvas.
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) e.stopImmediatePropagation();
+    };
+    gl.domElement.addEventListener("wheel", onWheel, { capture: true });
     invalidate();
     let raf2 = 0;
     const raf = requestAnimationFrame(() => (raf2 = requestAnimationFrame(onReady)));
@@ -226,6 +232,7 @@ function Rig({ state, reducedMotion, onApi, onReady, labelAnchors, onLabels }: {
       cancelAnimationFrame(raf2);
       controls.removeEventListener("change", onChange);
       controls.removeEventListener("start", onStart);
+      gl.domElement.removeEventListener("wheel", onWheel, { capture: true });
       controls.dispose();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -396,6 +403,9 @@ export default function Explorer3D({ state, dispatch, matches, reducedMotion, on
             </span>
           );
         })}
+        <span className="absolute bottom-2 left-3 hidden rounded-full bg-white/85 px-2.5 py-1 text-xs text-ink-800 [@media(pointer:fine)]:inline">
+          Trage ca să rotești · Ctrl + rotiță pentru zoom
+        </span>
         {hover && tip && (
           <span className="absolute -translate-x-1/2 -translate-y-[140%] whitespace-nowrap rounded-md bg-ink-900 px-2 py-1 text-xs font-medium text-white" style={{ left: hover.x, top: hover.y }}>
             {tip}

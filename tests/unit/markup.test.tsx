@@ -47,7 +47,7 @@ describe("prerendered markup", () => {
     const html = render("/bloc/B/etaj/4");
     const links = [...html.matchAll(/<a [^>]*aria-label="(B-4-\d\d, [^"]+)"/g)].map((m) => m[1]);
     expect(links).toHaveLength(6);
-    expect(links).toContain("B-4-03, 2 camere, liber, 65,00 m²");
+    expect(links).toContain("B-4-03, 2 camere, liber, 65,00\u00a0m²");
   });
 
   it("a sold apartment's page has no viewing link in the page body", () => {

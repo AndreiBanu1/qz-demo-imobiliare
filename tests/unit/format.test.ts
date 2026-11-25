@@ -1,13 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { countLabel, floorLabel, formatArea, formatPrice, parseFloorSlug, roomsLabel, statusLabel } from "@/core/format";
 
+const sp = (t: string) => t.replace(/ /g, "\u00a0");
+
 describe("format", () => {
   it("formats prices and areas the Romanian way", () => {
-    expect(formatPrice(128500)).toBe("128.500 €");
-    expect(formatPrice(1250000)).toBe("1.250.000 €");
-    expect(formatPrice(500)).toBe("500 €");
-    expect(formatArea(54.2)).toBe("54,20 m²");
-    expect(formatArea(126.5)).toBe("126,50 m²");
+    expect(formatPrice(128500)).toBe(sp("128.500 €"));
+    expect(formatPrice(1250000)).toBe(sp("1.250.000 €"));
+    expect(formatPrice(500)).toBe(sp("500 €"));
+    expect(formatArea(54.2)).toBe(sp("54,20 m²"));
+    expect(formatArea(126.5)).toBe(sp("126,50 m²"));
   });
 
   it("names floors, rooms and statuses", () => {
