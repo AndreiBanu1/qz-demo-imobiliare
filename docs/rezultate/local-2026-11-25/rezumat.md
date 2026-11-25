@@ -1,4 +1,4 @@
-# Local measurements before launch (2026-11-25)
+# Local measurements before launch (2026-11-25, re-run after the review fixes on 2026-11-26)
 
 **Local, înainte de lansare.** These runs are against `wrangler pages dev` on `http://localhost:8789`, not the live URL. They aren't published on `/despre-demo`, which waits for the live runs (spec §10.3, plan Task 10).
 
@@ -8,14 +8,14 @@ Run on a production build (`npm run build`, without the test hook), with Chrome 
 
 | Page | Device | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS | 3D loaded |
 |---|---|---|---|---|---|---|---|---|---|
-| `/` | mobile | 100 | 100 | 100 | 66 | 1.7 s | 0 ms | 0 | no |
-| `/` | desktop | 100 | 100 | 100 | 66 | 0.4 s | 65 ms | 0 | yes, after idle |
+| `/` | mobile | 100 | 100 | 100 | 66 | 1.7 s | 4 ms | 0 | no |
+| `/` | desktop | 100 | 100 | 100 | 66 | 0.4 s | 0 ms | 0 | yes, after idle |
 | `/bloc/B/etaj/4` | mobile | 100 | 100 | 100 | 63 | 0.8 s | 0 ms | 0 | no |
 | `/bloc/B/etaj/4` | desktop | 100 | 100 | 100 | 63 | 0.2 s | 0 ms | 0 | no |
 | `/apartamente/B-4-03` | mobile | 100 | 100 | 100 | 63 | 0.8 s | 0 ms | 0 | no |
 | `/apartamente/B-4-03` | desktop | 100 | 100 | 100 | 63 | 0.2 s | 0 ms | 0 | no |
 | `/vizionare` | mobile | 100 | 100 | 100 | 63 | 0.8 s | 0 ms | 0 | no |
-| `/vizionare` | desktop | 100 | 100 | 100 | 63 | 0.4 s | 0 ms | 0 | no |
+| `/vizionare` | desktop | 100 | 100 | 100 | 63 | 0.2 s | 0 ms | 0 | no |
 
 - **SEO:** the only failing SEO audit on every page is `is-crawlable` („Page is blocked from indexing”). That's the deliberate `noindex`. The 66 vs 63 difference comes from which audits Lighthouse counts as applicable on each page, not from another failure.
 - **The 3D on desktop:** the home page's desktop run downloaded the `scene3d` chunk after idle, as designed, and still scored 100. The mobile runs never requested it.
@@ -28,15 +28,15 @@ Run on a production build (`npm run build`, without the test hook), with Chrome 
 
 | What | gzip | Limit |
 |---|---|---|
-| JavaScript on first paint (the entry chunk; no modulepreload of the 3D) | 100.6 KB | 120 KB |
-| The `scene3d` chunk (three, react-three-fiber, the scene) | 250.6 KB | 300 KB |
+| JavaScript on first paint (the entry chunk; no modulepreload of the 3D) | 101.4 KB | 120 KB |
+| The `scene3d` chunk (three, react-three-fiber, the scene) | 250.9 KB | 300 KB |
 | CSS | 4.8 KB | 25 KB |
 | Overview picture, desktop size (WebP) | 42.0 KB | 120 KB |
 
 ## Automated tests
 
-- **Vitest:** 84 passed, in 7 files (geometry, inventory, format, filters, scene state, the form's function and schema, prerendered markup).
-- **Playwright 1.64.1:** 65 passed, 0 failed, 0 flaky, twice in a row (about 27 s each). The runs were against a test build (`npm run build:test`) served by `wrangler pages dev`, with Turnstile's always-pass test keys. Projects: `desktop` (1280 × 860, software WebGL) and `phone` (375 × 812, touch).
+- **Vitest:** 86 passed, in 8 files (geometry, inventory, format, filters, scene state, the form's function and schema, prerendered markup).
+- **Playwright 1.64.1:** 66 passed, 0 failed, 0 flaky, twice in a row (about 35 s each). The runs were against a test build (`npm run build:test`) served by `wrangler pages dev`, with Turnstile's always-pass test keys. Projects: `desktop` (1280 × 860, software WebGL) and `phone` (375 × 812, touch).
   - Every route type: banner, `noindex` meta and header, and **axe with no violations of any impact** (WCAG 2.1 A/AA plus best practices).
   - Keyboard only: from `/` to a sent viewing request through the 2D controls. One step, picking an option inside the native day `<select>`, uses `selectOption`, because macOS headless Chromium doesn't open a native select with the arrow keys.
   - The 3D: it loads after idle; a real canvas click on block B and then on apartment B-4-02 selects them; filters change the matches; the back button; a stale deep link; a narrow window doesn't auto-load; no WebGL and a failed chunk both show the fallback.
@@ -46,3 +46,26 @@ Run on a production build (`npm run build`, without the test hook), with Chrome 
   - The SVG plan links' accessible names didn't contain their visible text (axe `label-content-name-mismatch`).
   - A double click could send twice.
   - React Router's `v7_startTransition` delayed the filter checkboxes.
+
+## Independent code review (2026-11-26)
+
+A fresh reviewer read the whole build and found 12 issues. All were fixed, then the tests and the Lighthouse runs above were run again.
+
+- **3D picking:** floors that had been faded (above a lower selected floor) stayed unclickable for good, because R3F skips `raycast={undefined}`. A Playwright test now covers it, and it was checked to fail on the old code.
+- **Crashes:** an error inside the 3D view could blank the whole page. An error boundary now falls back to the picture.
+- **The form:**
+  - Every failed send now gets a fresh Turnstile token. The server spends the token before any other check, so a retry after a 422 or 500 used to fail.
+  - The day list stays current in a tab left open overnight.
+  - A server 422 now points at the day field.
+  - Field errors render before focus moves, so screen readers announce them.
+- **Focus:** keyboard focus now follows the „Vezi modelul 3D” button and the block-level „Înapoi” when they disappear.
+- **Announcements:** the scene's live region speaks only on selection changes, so filter changes aren't announced twice.
+- **„Arată” on phones:** it now scrolls to the apartment card.
+- **Smaller fixes:**
+  - a stale idle callback could start the 3D twice
+  - OrbitControls didn't reconnect under StrictMode (dev only)
+  - apartments are now memoised
+  - the WebGL probe's context is released
+  - function responses send `nosniff`
+  - the daily-cap counter is written before the record
+  - the unused react-hook-form is removed

@@ -72,4 +72,4 @@ Nothing is deployed yet. Plan Task 10:
 See `docs/rezultate/local-2026-11-25/rezumat.md`:
 
 - Lighthouse: 100 for performance, accessibility and best practices on all 8 runs. SEO is 63–66, failing only the deliberate `is-crawlable`.
-- Tests: 84 unit and 65 Playwright tests passed.
+- Tests: 86 unit and 66 Playwright tests passed.
