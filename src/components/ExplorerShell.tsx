@@ -1,7 +1,7 @@
 // The explorer (spec §7): the overview picture, the buttons that drive the selection, the floor plan and the
 // apartment card, and the lazily loaded 3D view. Everything here works without the 3D: the buttons and the plan
 // are the 2D path (spec §7.5). The 3D chunk is reached only through the dynamic import() below.
-import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { Component, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { countLabel, floorLabel, floorName, formatArea, roomsLabel, statusLabel } from "@/core/format";
 import type { BlockId } from "@/core/types";
@@ -31,6 +31,21 @@ const Icon = ({ d }: { d: string }) => (
   </svg>
 );
 
+/** Any error inside the 3D view (a context that can't be created, a three.js throw) falls back to the picture. */
+class SceneBoundary extends Component<{ onError: () => void; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(error: unknown) {
+    console.error(error);
+    this.props.onError();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
 const CANVAS_LABEL =
   "Model 3D al ansamblului Dealul Teilor, cu blocurile A, B și C. Folosește butoanele de sub model sau lista de apartamente pentru aceleași informații.";
 
@@ -42,14 +57,24 @@ export default function ExplorerShell({ matches }: { matches: Set<string> }) {
   const [Scene, setScene] = useState<ComponentType<Explorer3DProps> | null>(null);
   const api = useRef<SceneApi | null>(null);
   const reducedMotion = useMemo(() => (hydrated ? prefersReducedMotion() : false), [hydrated]);
+  // A ref, not state: the idle callback holds the first render's load(), so a state check would be stale.
+  const started = useRef(false);
+  // After a click on „Vezi modelul 3D”, keep keyboard focus nearby while the button is replaced.
+  const focusAfterLoad = useRef(false);
+  const stage = useRef<HTMLDivElement>(null);
+  const overviewBtn = useRef<HTMLButtonElement>(null);
 
   const load = () => {
-    if (Scene || mode === "loading") return;
+    if (started.current) return;
+    started.current = true;
     // Probing WebGL creates a GPU context, which can block a slow phone for a second, so it happens only here:
     // when the browser is idle (desktop) or when the visitor asks for the model.
     const ok = hasWebGL();
     setWebgl(ok);
-    if (!ok) return;
+    if (!ok) {
+      setMode("failed");
+      return;
+    }
     setMode("loading");
     import("@/three/scene3d")
       .then((m) => setScene(() => m.default))
@@ -63,7 +88,7 @@ export default function ExplorerShell({ matches }: { matches: Set<string> }) {
     if (!hydrated) return;
     // The media query is cheap; the WebGL probe waits for load() (spec §7.6).
     if (shouldAutoLoad((q) => window.matchMedia(q).matches, true)) return whenIdle(load);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [hydrated]);
 
   useEffect(() => {
@@ -71,10 +96,19 @@ export default function ExplorerShell({ matches }: { matches: Set<string> }) {
     window.__scene = { api: api.current, state, mode, matches: [...matches] };
   }, [state, mode, matches]);
 
+  // Move focus when the element that had it goes away: the load button (to the controls or the fallback line).
+  useEffect(() => {
+    if (!focusAfterLoad.current) return;
+    if (mode === "ready") stage.current?.querySelector<HTMLElement>('[role="group"] button')?.focus();
+    else if (mode === "failed") stage.current?.querySelector<HTMLElement>("[data-fallback]")?.focus();
+    else if (mode === "loading") stage.current?.querySelector<HTMLElement>("[data-loading]")?.focus();
+    if (mode === "ready" || mode === "failed") focusAfterLoad.current = false;
+  }, [mode]);
+
   const count = (pred: (id: string) => boolean) => apartments.filter((a) => pred(a.id) && matches.has(a.id)).length;
   const selected = state.apartment ? apartmentById(state.apartment) : undefined;
 
-  const announcement = (() => {
+  const describe = () => {
     if (selected) return `Apartament ${selected.id}, ${roomsLabel(selected.rooms).toLowerCase()}, ${formatArea(selected.usableArea)}, ${statusLabel(selected.status).toLowerCase()}.`;
     if (state.block && state.floor !== null) {
       const on = apartmentsOn(state.block, state.floor);
@@ -85,7 +119,13 @@ export default function ExplorerShell({ matches }: { matches: Set<string> }) {
       return `Bloc ${state.block}: ${countLabel(count((id) => id.startsWith(`${state.block}-`)), "apartament potrivit", "apartamente potrivite")} din ${total}.`;
     }
     return `Ansamblul ${site.project}: ${countLabel(matches.size, "apartament potrivit", "apartamente potrivite")} în trei blocuri.`;
-  })();
+  };
+  // Announced only when the selection changes; filter changes are already announced by the results count.
+  const [announcement, setAnnouncement] = useState("");
+  useEffect(() => {
+    if (hydrated) setAnnouncement(describe());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hydrated, state.block, state.floor, state.apartment]);
 
   const show3d = mode === "ready";
   const sceneReady = () => {
@@ -97,7 +137,7 @@ export default function ExplorerShell({ matches }: { matches: Set<string> }) {
       <h2 id="explorer-title" className="sr-only">
         Explorează ansamblul
       </h2>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-ink-100 bg-[#e9edf3] sm:aspect-[16/10]" data-mode={mode}>
+      <div ref={stage} className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-ink-100 bg-[#e9edf3] sm:aspect-[16/10]" data-mode={mode}>
         <picture>
           <source type="image/webp" srcSet="/model/ansamblu-800.webp 800w, /model/ansamblu-1600.webp 1600w" sizes="(min-width: 1024px) 60vw, 100vw" />
           <img
@@ -111,6 +151,7 @@ export default function ExplorerShell({ matches }: { matches: Set<string> }) {
         </picture>
         {Scene && (
           <div className={`absolute inset-0 transition-opacity duration-500 ${show3d ? "opacity-100" : "opacity-0"}`}>
+            <SceneBoundary onError={() => setMode("failed")}>
             <Scene
               state={state}
               dispatch={dispatch}
@@ -124,12 +165,13 @@ export default function ExplorerShell({ matches }: { matches: Set<string> }) {
               }}
               label={CANVAS_LABEL}
             />
+            </SceneBoundary>
           </div>
         )}
         {!show3d && (
           <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 bg-gradient-to-t from-ink-900/70 to-transparent p-3 pt-10">
             {mode === "failed" || webgl === false ? (
-              <p className="rounded-lg bg-white/95 px-3 py-2 text-sm text-ink-900" role="status">
+              <p className="rounded-lg bg-white/95 px-3 py-2 text-sm text-ink-900" role="status" tabIndex={-1} data-fallback>
                 {copy.fallback3d}{" "}
                 <Link to="/apartamente" className="link">
                   Lista apartamentelor
@@ -140,11 +182,18 @@ export default function ExplorerShell({ matches }: { matches: Set<string> }) {
                 </Link>
               </p>
             ) : mode === "loading" ? (
-              <p className="rounded-full bg-white/95 px-4 py-2 text-sm font-medium text-ink-900" role="status">
+              <p className="rounded-full bg-white/95 px-4 py-2 text-sm font-medium text-ink-900" role="status" tabIndex={-1} data-loading>
                 {copy.loading3d}
               </p>
             ) : (
-              <button type="button" className="btn-primary" onClick={load}>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => {
+                  focusAfterLoad.current = true;
+                  load();
+                }}
+              >
                 {copy.load3d}
               </button>
             )}
@@ -175,8 +224,8 @@ export default function ExplorerShell({ matches }: { matches: Set<string> }) {
         {hydrated ? announcement : ""}
       </p>
 
-      <nav aria-label="Alege blocul" className="flex flex-wrap items-center gap-2">
-        <button type="button" className="chip" aria-pressed={state.block === null} onClick={() => dispatch({ type: "reset" })}>
+      <div role="group" aria-label="Alege blocul" className="flex flex-wrap items-center gap-2">
+        <button ref={overviewBtn} type="button" className="chip" aria-pressed={state.block === null} onClick={() => dispatch({ type: "reset" })}>
           Ansamblu
         </button>
         {BLOCKS.map((b) => (
@@ -188,10 +237,10 @@ export default function ExplorerShell({ matches }: { matches: Set<string> }) {
         <Link to="/apartamente" className="link ml-auto py-2 text-sm">
           Listă 2D
         </Link>
-      </nav>
+      </div>
 
       {state.block && (
-        <nav aria-label={`Etajele blocului ${state.block}`} className="flex flex-wrap items-center gap-1.5">
+        <div role="group" aria-label={`Etajele blocului ${state.block}`} className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 text-sm font-semibold">Etaj</span>
           {floorsOf(state.block).map((f) => (
             <button
@@ -205,10 +254,19 @@ export default function ExplorerShell({ matches }: { matches: Set<string> }) {
               {floorLabel(f)}
             </button>
           ))}
-          <button type="button" className="link ml-2 py-2 text-sm" onClick={() => dispatch({ type: "back" })}>
+          <button
+            type="button"
+            className="link ml-2 py-2 text-sm"
+            onClick={() => {
+              const toOverview = state.floor === null;
+              dispatch({ type: "back" });
+              // Going back to the overview removes this row, button included: keep focus on the block row.
+              if (toOverview) requestAnimationFrame(() => overviewBtn.current?.focus());
+            }}
+          >
             Înapoi
           </button>
-        </nav>
+        </div>
       )}
 
       {state.block && state.floor !== null && (

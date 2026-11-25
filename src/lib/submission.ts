@@ -32,6 +32,7 @@ const json = (status: number, body: { ok: true } | { error: ErrorCode }, extra: 
       // _headers doesn't apply to Functions, so every response sets these itself.
       "X-Robots-Tag": "noindex, nofollow",
       "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
       ...extra,
     },
   });
@@ -116,7 +117,9 @@ async function handle(req: Request, deps: SubmissionDeps): Promise<Response> {
   const parsed = viewingSchema(now).safeParse(fields);
   if (!parsed.success) return fail(422, "invalid");
 
-  // 6. The daily cap. KV isn't atomic, so two requests at once may overshoot by one; nothing is sent anywhere.
+  // 6. The daily cap. KV isn't atomic and reads can be cached at the edge, so concurrent requests may overshoot it
+  // somewhat; that's acceptable because nothing is sent anywhere. The counter is written before the record, so a
+  // failed counter write never leaves a stored request behind a 503 (which a retry would duplicate).
   const capKey = `cap:${bucharestDate(now)}`;
   let used = 0;
   try {
@@ -130,8 +133,8 @@ async function handle(req: Request, deps: SubmissionDeps): Promise<Response> {
   const receivedAt = now.toISOString();
   const key = `vizionare:${receivedAt}-${deps.randomId()}`;
   try {
-    await deps.kv.put(key, JSON.stringify({ ...parsed.data, primitLa: receivedAt }), { expirationTtl: TTL_SECONDS });
     await deps.kv.put(capKey, String(used + 1), { expirationTtl: CAP_TTL_SECONDS });
+    await deps.kv.put(key, JSON.stringify({ ...parsed.data, primitLa: receivedAt }), { expirationTtl: TTL_SECONDS });
   } catch (e) {
     console.error(e);
     return fail(503, "limit");

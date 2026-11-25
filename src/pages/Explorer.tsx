@@ -57,7 +57,19 @@ export default function Explorer() {
             <NoResults onReset={() => setFilters(DEFAULT_FILTERS)} />
           ) : (
             <>
-              <ResultCards items={results} limit={6} onShow={(id) => dispatch({ type: "apartment", id })} />
+              <ResultCards
+                items={results}
+                limit={6}
+                onShow={(id) => {
+                  dispatch({ type: "apartment", id });
+                  // On phones the card sits far above the results; bring it into view and move focus to it.
+                  requestAnimationFrame(() => {
+                    const h = document.getElementById(`card-${id}`);
+                    h?.scrollIntoView({ block: "center" });
+                    h?.focus({ preventScroll: true });
+                  });
+                }}
+              />
               <Link to={listLink} className="btn-ghost w-full">
                 Vezi toate în listă
               </Link>

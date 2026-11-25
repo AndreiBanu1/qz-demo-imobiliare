@@ -1,6 +1,6 @@
 // The 3D view (spec §7). Loaded only through ExplorerShell's dynamic import(), into the `scene3d` chunk.
 // Stylised: plain boxes from the plan geometry, no textures, no model files. Renders on demand.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -29,6 +29,12 @@ const noRaycast = () => null;
 
 type Look = { color: THREE.Color; opacity: number; pickable: boolean; glass: boolean };
 
+const sameLook = (a: Look, b: Look) => a.color === b.color && a.opacity === b.opacity && a.pickable === b.pickable && a.glass === b.glass;
+// The scene re-renders on every hover and label move; only apartments whose look changed redraw.
+function sameApartment(a: ApartmentProps, b: ApartmentProps) {
+  return a.box === b.box && a.selected === b.selected && a.hovered === b.hovered && a.onPick === b.onPick && a.onHover === b.onHover && sameLook(a.look, b.look);
+}
+
 function lookFor(box: AptBox, s: SceneState, matched: boolean, hovered: boolean): Look {
   const a = box.apt;
   if (!s.block) {
@@ -42,7 +48,9 @@ function lookFor(box: AptBox, s: SceneState, matched: boolean, hovered: boolean)
   return { color: C.status[a.status], opacity: onFloor ? 1 : 0.55, pickable: true, glass: false };
 }
 
-function Apartment({ box, look, selected, hovered, onPick, onHover }: { box: AptBox; look: Look; selected: boolean; hovered: boolean; onPick: (b: AptBox) => void; onHover: (b: AptBox | null, e?: ThreeEvent<PointerEvent>) => void }) {
+type ApartmentProps = { box: AptBox; look: Look; selected: boolean; hovered: boolean; onPick: (b: AptBox) => void; onHover: (b: AptBox | null, e?: ThreeEvent<PointerEvent>) => void };
+
+const Apartment = memo(function Apartment({ box, look, selected, hovered, onPick, onHover }: ApartmentProps) {
   const h = H - 0.3;
   const glassZ = box.facade === "front" ? -box.d / 2 - 0.04 : box.d / 2 + 0.04;
   const emissive = selected ? C.highlight : hovered ? new THREE.Color("#2c4a78") : new THREE.Color("#000000");
@@ -51,11 +59,14 @@ function Apartment({ box, look, selected, hovered, onPick, onHover }: { box: Apt
       <mesh
         geometry={unitBox}
         scale={[box.w - 0.16, h, box.d - 0.16]}
-        raycast={look.pickable ? undefined : noRaycast}
+        // Always pass a function: R3F skips `undefined`, so a mesh once made unpickable would stay that way.
+        raycast={look.pickable ? THREE.Mesh.prototype.raycast : noRaycast}
         onClick={(e) => {
           if (e.delta > 6) return; // a drag, not a click
           e.stopPropagation();
           onPick(box);
+          // A tap has no "pointer out", so the tooltip would stay up on touch screens.
+          if ((e.nativeEvent as PointerEvent).pointerType !== "mouse") onHover(null);
         }}
         onPointerOver={(e) => {
           e.stopPropagation();
@@ -84,7 +95,7 @@ function Apartment({ box, look, selected, hovered, onPick, onHover }: { box: Apt
       )}
     </group>
   );
-}
+}, sameApartment);
 
 function Block({ block, state }: { block: BlockDef; state: SceneState }) {
   const dim = state.block !== null && state.block !== block.id;
@@ -217,6 +228,8 @@ function Rig({ state, reducedMotion, onApi, onReady, labelAnchors, onLabels }: {
 
   // First frame: the home view, then tell the shell the scene is ready.
   useEffect(() => {
+    // Reconnect each time: StrictMode (dev) runs this effect twice, and dispose() below disconnects the controls.
+    controls.connect(gl.domElement);
     const { target, dist } = goalFor(state, size.width / Math.max(1, size.height));
     controls.target.copy(target);
     camera.position.copy(target.clone().add(HOME_DIR.clone().multiplyScalar(dist)));
@@ -326,18 +339,22 @@ export default function Explorer3D({ state, dispatch, matches, reducedMotion, on
 
   const blockCount = (id: string) => APT_BOXES.filter((b) => b.apt.block === id && matches.has(b.apt.id)).length;
 
-  const pick = (box: AptBox) => {
+  // Stable callbacks (they read the latest state from a ref), so the memoised apartments don't all redraw.
+  const latest = useRef({ state, dispatch });
+  latest.current = { state, dispatch };
+  const pick = useCallback((box: AptBox) => {
+    const { state: s, dispatch: d } = latest.current;
     const a = box.apt;
-    if (!state.block || state.block !== a.block) return dispatch({ type: "block", block: a.block });
-    if (state.floor === null || state.floor !== a.floor) return dispatch({ type: "floor", floor: a.floor });
-    dispatch({ type: "apartment", id: a.id });
-  };
+    if (!s.block || s.block !== a.block) return d({ type: "block", block: a.block });
+    if (s.floor === null || s.floor !== a.floor) return d({ type: "floor", floor: a.floor });
+    d({ type: "apartment", id: a.id });
+  }, []);
 
-  const onHover = (box: AptBox | null, e?: ThreeEvent<PointerEvent>) => {
+  const onHover = useCallback((box: AptBox | null, e?: ThreeEvent<PointerEvent>) => {
     if (!box || !e || !wrap.current) return setHover(null);
     const r = wrap.current.getBoundingClientRect();
     setHover({ box, x: e.nativeEvent.clientX - r.left, y: e.nativeEvent.clientY - r.top });
-  };
+  }, []);
 
   const tip = (() => {
     if (!hover) return null;

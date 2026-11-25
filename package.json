@@ -18,11 +18,9 @@
     "deploy": "node scripts/check-deploy-env.mjs && npm run build && node scripts/check-deploy-env.mjs --dist && wrangler pages deploy dist --project-name dealul-teilor-demo --branch main"
   },
   "dependencies": {
-    "@hookform/resolvers": "3.10.0",
     "@react-three/fiber": "9.8.2",
     "react": "19.2.9",
     "react-dom": "19.2.9",
-    "react-hook-form": "7.91.0",
     "react-router-dom": "6.30.6",
     "three": "0.187.0",
     "zod": "3.25.76"

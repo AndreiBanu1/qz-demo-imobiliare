@@ -1,5 +1,6 @@
 // The viewing-request form (spec §9). Validated with the same zod schema as the Pages Function.
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { Link, useSearchParams } from "react-router-dom";
 import { availableDays, dayLabel, MESSAGES, SLOTS, slotLabel, viewingSchema, type Viewing } from "@/core/viewing-schema";
 import { floorName, formatArea, roomsLabel, statusLabel } from "@/core/format";
@@ -100,8 +101,22 @@ export default function ViewingForm() {
   // A ref, not state: a double click fires twice before React re-renders the disabled button.
   const inFlight = useRef(false);
   const statusRef = useRef<HTMLDivElement>(null);
-  // Dates depend on today, so they appear only after hydration (spec §4).
-  const days = useMemo(() => (hydrated ? availableDays(new Date()) : []), [hydrated]);
+  // Dates depend on today, so they appear only after hydration (spec §4), and are recomputed when the tab comes
+  // back into view and before each send, so a tab left open overnight never offers yesterday's list.
+  const [days, setDays] = useState<string[]>([]);
+  const refreshDays = () => {
+    const fresh = availableDays(new Date());
+    setDays((d) => (d.join() === fresh.join() ? d : fresh));
+    setValues((v) => (v.zi && !fresh.includes(v.zi) ? { ...v, zi: "" } : v));
+    return fresh;
+  };
+  useEffect(() => {
+    if (!hydrated) return;
+    refreshDays();
+    const onVisible = () => document.visibilityState === "visible" && refreshDays();
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [hydrated]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -118,15 +133,21 @@ export default function ViewingForm() {
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (inFlight.current) return;
-    const parsed = viewingSchema(new Date()).safeParse({ ...values, acord: values.acord ? "da" : "" });
+    const fresh = refreshDays();
+    const zi = values.zi && fresh.includes(values.zi) ? values.zi : "";
+    const parsed = viewingSchema(new Date()).safeParse({ ...values, zi, acord: values.acord ? "da" : "" });
     if (!parsed.success) {
       const next: Errors = {};
       for (const issue of parsed.error.issues) {
         const k = issue.path[0] as Field;
         if (!next[k]) next[k] = MESSAGES[k] ?? issue.message;
       }
-      setErrors(next);
-      setStatus({ kind: "error", code: "invalid" });
+      // Render the errors (aria-invalid, aria-describedby, the text) before focus moves, so a screen reader
+      // announces the field together with its error.
+      flushSync(() => {
+        setErrors(next);
+        setStatus({ kind: "error", code: "invalid" });
+      });
       const first = ORDER.find((k) => next[k]);
       if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
@@ -148,9 +169,21 @@ export default function ViewingForm() {
       window.scrollTo({ top: 0 });
       return;
     }
-    if (result === "turnstile") {
-      setToken(null);
-      setResetKey((k) => k + 1);
+    // The server spends the token on its Turnstile check before anything else can fail, so every failed send needs
+    // a fresh one, not only a 403.
+    setToken(null);
+    setResetKey((k) => k + 1);
+    if (result === "invalid") {
+      // The browser checked everything already, so a 422 means the clocks disagree about which days are open
+      // (a send across midnight, or a wrong device clock): point at the day.
+      refreshDays();
+      flushSync(() => {
+        setErrors((er) => ({ ...er, zi: MESSAGES.zi }));
+        setValues((v) => ({ ...v, zi: "" }));
+        setStatus({ kind: "error", code: "invalid" });
+      });
+      formRef.current?.querySelector<HTMLElement>('[name="zi"]')?.focus();
+      return;
     }
     setStatus({ kind: "error", code: result });
     statusRef.current?.focus();

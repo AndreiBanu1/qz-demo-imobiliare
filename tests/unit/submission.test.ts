@@ -127,6 +127,22 @@ describe("handleViewing", () => {
     expect(m.store.get("cap:2026-11-25")).toBe("1");
   });
 
+  it("writes the cap before the record, so a failed cap write stores nothing", async () => {
+    const m = memoryKv();
+    await handleViewing(post(valid()), deps(m.kv));
+    expect(m.puts.map((p) => p.key.split(":")[0])).toEqual(["cap", "vizionare"]);
+    const failing = memoryKv();
+    let n = 0;
+    const kv: KvLike = { get: failing.kv.get, put: async (k, v, o) => { if (n++ === 0) throw new Error("rate limited"); await failing.kv.put(k, v, o); } };
+    await expectError(await handleViewing(post(valid()), deps(kv)), 503, "limit");
+    expect(failing.puts).toHaveLength(0);
+  });
+
+  it("sends nosniff on every response", async () => {
+    expect((await handleViewing(post(valid()), deps(memoryKv().kv))).headers.get("X-Content-Type-Options")).toBe("nosniff");
+    expect((await handleViewing(new Request("http://localhost/api/vizionare"), deps(memoryKv().kv))).headers.get("X-Content-Type-Options")).toBe("nosniff");
+  });
+
   it("accepts a urlencoded body too", async () => {
     const body = new URLSearchParams([...valid().entries()] as [string, string][]);
     const res = await handleViewing(post(body), deps(memoryKv().kv));

@@ -7,7 +7,10 @@ export const shouldAutoLoad = (matches: (query: string) => boolean, webgl: boole
 export function hasWebGL(): boolean {
   try {
     const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+    const gl = (c.getContext("webgl2") || c.getContext("webgl")) as WebGLRenderingContext | null;
+    // Give the probe's context back at once: browsers allow only a few live WebGL contexts.
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return !!gl;
   } catch {
     return false;
   }

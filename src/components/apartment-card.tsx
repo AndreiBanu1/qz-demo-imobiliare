@@ -47,7 +47,7 @@ export function ApartmentCard({ a, headingLevel = 3 }: { a: Apartment; headingLe
     <article className="card space-y-4 p-4" aria-labelledby={`card-${a.id}`}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <H id={`card-${a.id}`} className="text-xl font-semibold">
+          <H id={`card-${a.id}`} tabIndex={-1} className="text-xl font-semibold">
             Apartament {a.id}
           </H>
           <p className="text-sm text-ink-700">{roomsLabel(a.rooms)}</p>

@@ -108,3 +108,17 @@ test("a 3D chunk that fails to load leaves the picture and the fallback", async 
   await expect(page.getByText("Modelul 3D nu poate fi afișat pe acest dispozitiv.")).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole("img", { name: "Vedere de ansamblu a celor trei blocuri, A, B și C" })).toBeVisible();
 });
+
+test("floors faded above a lower selection become clickable again", async ({ page }) => {
+  // Regression (review, 2026-11-26): R3F skips `raycast={undefined}`, so floors once faded stayed unpickable.
+  await open(page, "/?status=toate");
+  await ready(page);
+  await page.getByRole("button", { name: /^Bloc B/ }).click();
+  await page.getByRole("button", { name: /^Etaj 2,/ }).click(); // floors 3–8 fade and stop taking clicks
+  await page.getByRole("button", { name: /^Etaj 6,/ }).click(); // floor 6 is solid again
+  await page.waitForTimeout(1500);
+  const pt = await page.evaluate(() => window.__scene?.api?.screenPoint("B-6-02"));
+  expect(pt).toBeTruthy();
+  await page.mouse.click(pt!.x, pt!.y);
+  await expect(page).toHaveURL(/ap=B-6-02/);
+});
