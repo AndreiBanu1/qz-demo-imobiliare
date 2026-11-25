@@ -45,6 +45,11 @@ export default function ExplorerShell({ matches }: { matches: Set<string> }) {
 
   const load = () => {
     if (Scene || mode === "loading") return;
+    // Probing WebGL creates a GPU context, which can block a slow phone for a second, so it happens only here:
+    // when the browser is idle (desktop) or when the visitor asks for the model.
+    const ok = hasWebGL();
+    setWebgl(ok);
+    if (!ok) return;
     setMode("loading");
     import("@/three/scene3d")
       .then((m) => setScene(() => m.default))
@@ -56,10 +61,8 @@ export default function ExplorerShell({ matches }: { matches: Set<string> }) {
 
   useEffect(() => {
     if (!hydrated) return;
-    const ok = hasWebGL();
-    setWebgl(ok);
-    if (!ok) return;
-    if (shouldAutoLoad((q) => window.matchMedia(q).matches, ok)) return whenIdle(load);
+    // The media query is cheap; the WebGL probe waits for load() (spec §7.6).
+    if (shouldAutoLoad((q) => window.matchMedia(q).matches, true)) return whenIdle(load);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrated]);
 
@@ -141,11 +144,9 @@ export default function ExplorerShell({ matches }: { matches: Set<string> }) {
                 {copy.loading3d}
               </p>
             ) : (
-              webgl && (
-                <button type="button" className="btn-primary" onClick={load}>
-                  {copy.load3d}
-                </button>
-              )
+              <button type="button" className="btn-primary" onClick={load}>
+                {copy.load3d}
+              </button>
             )}
           </div>
         )}
