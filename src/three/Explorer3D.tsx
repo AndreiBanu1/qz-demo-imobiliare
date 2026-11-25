@@ -171,7 +171,14 @@ const HOME_DIR = new THREE.Vector3(0.55, 0.62, 0.85).normalize();
 const MIN_DIST = 22;
 const MAX_DIST = 175;
 
-function goalFor(s: SceneState): { target: THREE.Vector3; dist: number } {
+function goalFor(s: SceneState, aspect = 1.6): { target: THREE.Vector3; dist: number } {
+  // Framed for a 16:10 canvas; a narrower one (phones use 4:3) needs the camera further back to fit the same width.
+  const k = Math.max(1, 1.6 / aspect);
+  const g = baseGoal(s);
+  return { target: g.target, dist: g.dist * k };
+}
+
+function baseGoal(s: SceneState): { target: THREE.Vector3; dist: number } {
   if (s.apartment) return { target: worldOfApartment(s.apartment) ?? new THREE.Vector3(), dist: 60 };
   const b = BLOCKS.find((x) => x.id === s.block);
   if (b && s.floor !== null) return { target: worldOfBlock(b, s.floor), dist: 70 };
@@ -210,7 +217,7 @@ function Rig({ state, reducedMotion, onApi, onReady, labelAnchors, onLabels }: {
 
   // First frame: the home view, then tell the shell the scene is ready.
   useEffect(() => {
-    const { target, dist } = goalFor(state);
+    const { target, dist } = goalFor(state, size.width / Math.max(1, size.height));
     controls.target.copy(target);
     camera.position.copy(target.clone().add(HOME_DIR.clone().multiplyScalar(dist)));
     controls.update();
@@ -245,7 +252,7 @@ function Rig({ state, reducedMotion, onApi, onReady, labelAnchors, onLabels }: {
       first.current = false;
       return;
     }
-    const { target, dist } = goalFor(state);
+    const { target, dist } = goalFor(state, size.width / Math.max(1, size.height));
     setGoal(target, dist);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.block, state.floor, state.apartment]);
@@ -262,7 +269,7 @@ function Rig({ state, reducedMotion, onApi, onReady, labelAnchors, onLabels }: {
         setGoal(controls.target.clone(), offset.length() * factor, offset);
       },
       resetView() {
-        const { target, dist } = goalFor(state);
+        const { target, dist } = goalFor(state, size.width / Math.max(1, size.height));
         setGoal(target, dist, HOME_DIR);
       },
       screenPoint(id) {
@@ -396,7 +403,7 @@ export default function Explorer3D({ state, dispatch, matches, reducedMotion, on
           return (
             <span
               key={a.key}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold shadow-sm ${active ? "bg-ink-800 text-white" : "bg-white/95 text-ink-900"}`}
+              className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold shadow-sm sm:px-2.5 sm:py-1 sm:text-xs ${active ? "bg-ink-800 text-white" : "bg-white/95 text-ink-900"}`}
               style={{ left: l.x, top: l.y }}
             >
               {text}

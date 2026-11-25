@@ -97,7 +97,7 @@ export default function ExplorerShell({ matches }: { matches: Set<string> }) {
       <h2 id="explorer-title" className="sr-only">
         Explorează ansamblul
       </h2>
-      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-ink-100 bg-[#e9edf3]" data-mode={mode}>
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-ink-100 bg-[#e9edf3] sm:aspect-[16/10]" data-mode={mode}>
         <picture>
           <source type="image/webp" srcSet="/model/ansamblu-800.webp 800w, /model/ansamblu-1600.webp 1600w" sizes="(min-width: 1024px) 60vw, 100vw" />
           <img
@@ -151,7 +151,7 @@ export default function ExplorerShell({ matches }: { matches: Set<string> }) {
           </div>
         )}
         {show3d && (
-          <div className="absolute right-3 top-3 flex flex-col gap-1.5" role="group" aria-label="Controale model">
+          <div className="absolute bottom-2 right-2 flex flex-row gap-1.5 sm:bottom-auto sm:right-3 sm:top-3 sm:flex-col" role="group" aria-label="Controale model">
             <button type="button" className="chip h-11 w-11 bg-white/95 p-0" aria-label="Rotește la stânga" onClick={() => api.current?.rotate(-30)}>
               <Icon d="M4 4v6h6M4.5 15a8 8 0 1 0 1.9-8.3L4 10" />
             </button>
