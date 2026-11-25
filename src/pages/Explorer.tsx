@@ -37,8 +37,8 @@ export default function Explorer() {
   return (
     <>
       <div className="mx-auto max-w-7xl px-4 pb-4 pt-6">
-        <h1 className="text-4xl font-semibold text-ink-900 md:text-5xl">{site.project}</h1>
-        <p className="mt-2 max-w-2xl text-lg text-ink-800">
+        <h1 className="text-3xl font-semibold text-ink-900 md:text-5xl">{site.project}</h1>
+        <p className="mt-2 max-w-2xl text-ink-800 md:text-lg">
           Trei blocuri și {apartments.length} de apartamente în {site.city}. Alege blocul, apoi etajul, și vezi pe loc ce e liber: acum sunt{" "}
           {countLabel(free, "apartament liber", "apartamente libere")}.
         </p>

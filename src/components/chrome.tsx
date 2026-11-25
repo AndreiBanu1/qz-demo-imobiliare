@@ -22,10 +22,10 @@ export const Header = () => (
   <header className="border-b border-ink-100 bg-paper/95">
     <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
       <Link to="/" className="group flex items-baseline gap-2">
-        <span className="font-display text-2xl font-semibold text-ink-900">{site.project}</span>
-        <span className="text-xs font-medium uppercase tracking-widest text-ink-600">de {site.developer}</span>
+        <span className="whitespace-nowrap font-display text-xl font-semibold text-ink-900 sm:text-2xl">{site.project}</span>
+        <span className="hidden text-xs font-medium uppercase tracking-widest text-ink-600 sm:inline">de {site.developer}</span>
       </Link>
-      <nav aria-label="Principal" className="flex flex-wrap items-center gap-1 text-sm">
+      <nav aria-label="Principal" className="-mx-3 flex flex-wrap items-center gap-0.5 text-sm sm:mx-0 sm:gap-1">
         {nav.map((n) => (
           <NavLink
             key={n.to}
@@ -39,7 +39,8 @@ export const Header = () => (
           </NavLink>
         ))}
         <Link to="/vizionare" className="btn-primary ml-1">
-          Programează o vizionare
+          <span className="sm:hidden">Vizionare</span>
+          <span className="hidden sm:inline">Programează o vizionare</span>
         </Link>
       </nav>
     </div>

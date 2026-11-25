@@ -97,6 +97,8 @@ export default function ViewingForm() {
   const [token, setToken] = useState<string | null>(null);
   const [resetKey, setResetKey] = useState(0);
   const formRef = useRef<HTMLFormElement>(null);
+  // A ref, not state: a double click fires twice before React re-renders the disabled button.
+  const inFlight = useRef(false);
   const statusRef = useRef<HTMLDivElement>(null);
   // Dates depend on today, so they appear only after hydration (spec §4).
   const days = useMemo(() => (hydrated ? availableDays(new Date()) : []), [hydrated]);
@@ -115,7 +117,7 @@ export default function ViewingForm() {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (status.kind === "sending") return;
+    if (inFlight.current) return;
     const parsed = viewingSchema(new Date()).safeParse({ ...values, acord: values.acord ? "da" : "" });
     if (!parsed.success) {
       const next: Errors = {};
@@ -135,10 +137,12 @@ export default function ViewingForm() {
       return;
     }
     setStatus({ kind: "sending" });
+    inFlight.current = true;
     const fd = new FormData(formRef.current!);
     fd.set("acord", "da");
     fd.set("cf-turnstile-response", token);
     const result = await send(fd);
+    inFlight.current = false;
     if (result === "ok") {
       setStatus({ kind: "sent", data: parsed.data });
       window.scrollTo({ top: 0 });
@@ -286,10 +290,7 @@ export default function ViewingForm() {
       {hydrated && (
         <Turnstile
           resetKey={resetKey}
-          onToken={(t) => {
-            setToken(t);
-            setStatus((s) => (s.kind === "error" && s.code === "turnstile" ? { kind: "idle" } : s));
-          }}
+          onToken={setToken}
           onExpire={() => setToken(null)}
           onLoadError={() => setStatus({ kind: "error", code: "turnstile-load" })}
         />

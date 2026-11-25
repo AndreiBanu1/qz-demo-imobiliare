@@ -15,8 +15,9 @@ const center = (p: Polygon): [number, number] => {
   return [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
 };
 
+// The visible text (id, rooms, status) comes first, in the same order, so the accessible name contains it (WCAG 2.5.3).
 export const apartmentAriaLabel = (a: Apartment) =>
-  `${a.id}, ${roomsLabel(a.rooms).toLowerCase()}, ${formatArea(a.usableArea)}, ${statusLabel(a.status).toLowerCase()}`;
+  `${a.id}, ${roomsLabel(a.rooms).toLowerCase()}, ${statusLabel(a.status).toLowerCase()}, ${formatArea(a.usableArea)}`;
 
 /** North arrow: the plan's "up" is the block's front, which faces north only when the block isn't rotated. */
 const NorthArrow = ({ block, x, y }: { block: BlockDef; x: number; y: number }) => (
@@ -83,17 +84,19 @@ export function FloorPlanSvg({ block, floor, matches, highlight, onPick, classNa
               strokeWidth={isHi ? 0.4 : 0.1}
               strokeDasharray={matched ? undefined : "0.4 0.3"}
             />
-            <g pointerEvents="none" fill={matched ? "#121f34" : "#5b6b85"} textAnchor="middle">
-              <text x={cx} y={cy - 0.5} fontSize="1" fontWeight="700">
-                {a.id.slice(-2)}
-              </text>
-              <text x={cx} y={cy + 0.55} fontSize="0.62">
-                {a.rooms === 1 ? "garsonieră" : `${a.rooms} camere`}
-              </text>
-              <text x={cx} y={cy + 1.45} fontSize="0.62" fontWeight="600">
+            {/* One <text> with spaced lines, so the visible words read as "B-4-03 2 camere Liber", the start of the
+                link's aria-label (WCAG 2.5.3, axe label-content-name-mismatch). */}
+            <text pointerEvents="none" fill={matched ? "#121f34" : "#5b6b85"} textAnchor="middle" fontSize="0.62">
+              <tspan x={cx} y={cy - 0.5} fontSize="0.9" fontWeight="700">
+                {a.id}
+              </tspan>{" "}
+              <tspan x={cx} y={cy + 0.55}>
+                {roomsLabel(a.rooms).toLowerCase()}
+              </tspan>{" "}
+              <tspan x={cx} y={cy + 1.45} fontWeight="600">
                 {statusLabel(a.status)}
-              </text>
-            </g>
+              </tspan>
+            </text>
           </Link>
         );
       })}

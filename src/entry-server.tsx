@@ -7,7 +7,7 @@ import AppRoutes from "./AppRoutes";
 export const render = (url: string): string =>
   renderToString(
     <StrictMode>
-      <StaticRouter location={url} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <StaticRouter location={url} future={{ v7_relativeSplatPath: true }}>
         <AppRoutes />
       </StaticRouter>
     </StrictMode>,
