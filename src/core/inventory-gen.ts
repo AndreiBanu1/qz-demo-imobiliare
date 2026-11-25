@@ -1,6 +1,6 @@
 // Builds the apartment list from the geometry (spec §5.3). Deterministic: the same seed gives the same list,
 // so scripts/build-inventory.ts can write src/data/inventory.json and a test can check it is current.
-import { BLOCKS, floorTemplate } from "@/data/geometry";
+import { BLOCKS, floorTemplate } from "../data/geometry";
 import { apartmentAreas, facing } from "./geometry";
 import type { Apartment, Compass, Status } from "./types";
 

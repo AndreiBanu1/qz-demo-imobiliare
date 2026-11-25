@@ -1,7 +1,7 @@
 // The explorer's selection (spec §7.2): overview → block → floor → apartment. A pure reducer, so the 3D view,
 // its buttons and the URL all go through the same steps.
-import { blockById } from "@/data/geometry";
-import { apartmentById } from "@/data/inventory";
+import { blockById } from "../data/geometry";
+import { apartmentById } from "../data/inventory";
 import { floorSlug, parseFloorSlug } from "./format";
 import type { BlockId } from "./types";
 

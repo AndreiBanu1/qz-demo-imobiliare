@@ -1,4 +1,4 @@
-import type { Apartment, ApartmentTemplate, BlockId } from "@/core/types";
+import type { Apartment, ApartmentTemplate, BlockId } from "../core/types";
 import { blockById, templateByKey } from "./geometry";
 import data from "./inventory.json";
 

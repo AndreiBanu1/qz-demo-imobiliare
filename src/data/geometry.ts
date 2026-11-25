@@ -1,6 +1,6 @@
 // The single source for the project's shapes (spec §5.2): the inventory, the SVG floor plans and the 3D model
 // are all built from these rectangles. Metres, block-local (see src/core/types.ts).
-import type { ApartmentTemplate, BlockDef, FloorTemplate, Polygon, Room, RoomKind, Rooms } from "@/core/types";
+import type { ApartmentTemplate, BlockDef, FloorTemplate, Polygon, Room, RoomKind, Rooms } from "../core/types";
 
 export const STOREY_HEIGHT = 3.1;
 const BALCONY_DEPTH = 1.5;
