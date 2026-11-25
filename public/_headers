@@ -1,0 +1,10 @@
+# Every page and file is noindex (spec §4). robots.txt keeps allowing crawling: a crawler that can't fetch
+# a page never sees its noindex. This file doesn't apply to Functions responses; functions/api/vizionare.ts
+# sets the same header in code.
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

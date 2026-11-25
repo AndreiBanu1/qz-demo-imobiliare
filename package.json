@@ -1,0 +1,52 @@
+{
+  "name": "qz-demo-imobiliare",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:full": "([ -f .dev.vars ] || cp .dev.vars.example .dev.vars) && npm run build && wrangler pages dev dist --port 8789",
+    "build": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.functions.json && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/verify-seo.mjs && node scripts/check-budget.mjs",
+    "inventory": "vite-node scripts/build-inventory.ts",
+    "poster": "node scripts/render-poster.mjs",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "lint": "eslint .",
+    "inbox": "node scripts/inbox.mjs",
+    "deploy": "node scripts/check-deploy-env.mjs && npm run build && node scripts/check-deploy-env.mjs --dist && wrangler pages deploy dist --project-name dealul-teilor-demo --branch main"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "3.10.0",
+    "@react-three/fiber": "9.8.2",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "react-hook-form": "7.91.0",
+    "react-router-dom": "6.30.6",
+    "three": "0.187.0",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@cloudflare/workers-types": "5.20261028.1",
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "1.64.1",
+    "@types/node": "22.20.5",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react-swc": "3.11.0",
+    "autoprefixer": "10.6.2",
+    "eslint": "9.39.5",
+    "eslint-plugin-react-hooks": "5.2.0",
+    "globals": "17.13.0",
+    "postcss": "8.5.32",
+    "sharp": "0.35.5",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.1",
+    "vite": "5.4.21",
+    "vite-node": "2.1.9",
+    "vitest": "2.1.9",
+    "wrangler": "4.155.0"
+  }
+}
