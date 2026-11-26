@@ -8,7 +8,7 @@ import type { BlockDef } from "@/core/types";
 import { floorTemplate } from "@/data/geometry";
 import { H } from "./layout";
 
-export type DetailKind = "glass" | "frame" | "railGlass" | "metal" | "slab" | "stone";
+export type DetailKind = "glass" | "frame" | "railGlass" | "metal" | "slab" | "stone" | "wood" | "parapet" | "plant";
 export type FloorDetails = Partial<Record<DetailKind, THREE.BufferGeometry>>;
 
 const EPS = 1e-6;
@@ -29,18 +29,19 @@ const FACES: [number[], number[][]][] = [
 
 /** Appends box vertices straight into plain arrays: thousands of boxes per scene, so no BoxGeometry objects and no
  * merge step (building those took about half a second of main-thread time on a desktop). */
-class Parts {
-  private pos: Partial<Record<DetailKind, number[]>> = {};
-  private nrm: Partial<Record<DetailKind, number[]>> = {};
-  constructor(private block: BlockDef) {}
+export class BoxWriter<K extends string> {
+  private pos: Partial<Record<K, number[]>> = {};
+  private nrm: Partial<Record<K, number[]>> = {};
+  /** `ox`, `oy`: the plan point that becomes the group's origin. */
+  constructor(private ox: number, private oy: number) {}
   /** A box in plan metres: x along the width, y towards the back, z up; centred on (x, y, z). */
-  box(kind: DetailKind, x: number, y: number, z: number, sx: number, sy: number, sz: number) {
+  box(kind: K, x: number, y: number, z: number, sx: number, sy: number, sz: number) {
     const p = (this.pos[kind] ??= []);
     const n = (this.nrm[kind] ??= []);
-    // World-of-group axes: X = x − width/2, Y = z (up), Z = y − depth/2.
-    const cx = x - this.block.width / 2;
+    // Group axes: X = x − ox, Y = z (up), Z = y − oy.
+    const cx = x - this.ox;
     const cy = z;
-    const cz = y - this.block.depth / 2;
+    const cz = y - this.oy;
     const hx = sx / 2;
     const hy = sz / 2;
     const hz = sy / 2;
@@ -53,9 +54,9 @@ class Parts {
       }
     }
   }
-  build(): FloorDetails {
-    const out: FloorDetails = {};
-    for (const k of Object.keys(this.pos) as DetailKind[]) {
+  build(): Partial<Record<K, THREE.BufferGeometry>> {
+    const out: Partial<Record<K, THREE.BufferGeometry>> = {};
+    for (const k of Object.keys(this.pos) as K[]) {
       const g = new THREE.BufferGeometry();
       g.setAttribute("position", new THREE.Float32BufferAttribute(this.pos[k]!, 3));
       g.setAttribute("normal", new THREE.Float32BufferAttribute(this.nrm[k]!, 3));
@@ -63,6 +64,12 @@ class Parts {
       out[k] = g;
     }
     return out;
+  }
+}
+
+class Parts extends BoxWriter<DetailKind> {
+  constructor(block: BlockDef) {
+    super(block.width / 2, block.depth / 2);
   }
 }
 
@@ -97,20 +104,72 @@ function wall(p: Parts, side: Side, floorZ: number, opts: { door?: [number, numb
   }
 }
 
-/** Slab, glass panels and a top rail along the open edges of a balcony or terrace. */
-function balcony(p: Parts, r: { x0: number; x1: number; y0: number; y1: number }, floorZ: number, outEdge: "y0" | "y1", closedEdges: ("x0" | "x1")[] = []) {
+export type BalconyStyle = "glass" | "solid" | "bars";
+const STYLES: BalconyStyle[] = ["glass", "solid", "bars"];
+
+/** One railing style per vertical stack of balconies, so each stack reads as one design and neighbours differ. */
+export function balconyStyle(block: BlockDef, templateIndex: number): BalconyStyle {
+  const offset = { A: 0, B: 1, C: 2 }[block.id];
+  return STYLES[(templateIndex * 2 + offset) % 3];
+}
+
+type Rect = { x0: number; x1: number; y0: number; y1: number };
+
+/** A run of railing along one edge, in the given style. */
+function railing(p: Parts, style: BalconyStyle | "terrace", axis: "x" | "y", at: number, from: number, to: number, floorZ: number) {
+  const len = to - from;
+  const mid = (from + to) / 2;
+  const z = floorZ + 0.17 + RAIL_H / 2;
+  const put = (kind: DetailKind, pos: number, l: number, t: number, zc: number, h: number) =>
+    axis === "y" ? p.box(kind, pos, at, zc, l, t, h) : p.box(kind, at, pos, zc, t, l, h);
+  if (style === "solid") {
+    // A rendered parapet in the accent colour, with a stone coping.
+    put("parapet", mid, len, 0.14, floorZ + 0.17 + 0.5, 1.0);
+    put("stone", mid, len + 0.06, 0.2, floorZ + 0.17 + 1.03, 0.06);
+    return;
+  }
+  if (style === "bars") {
+    // Slim vertical balusters under a flat top rail.
+    const n = Math.max(2, Math.round(len / 0.14));
+    for (let i = 0; i <= n; i++) put("metal", from + (len * i) / n, 0.025, 0.025, z - 0.02, RAIL_H - 0.08);
+    put("metal", mid, len, 0.06, z + RAIL_H / 2, 0.05);
+    put("metal", mid, len, 0.04, floorZ + 0.24, 0.04);
+    return;
+  }
+  put("railGlass", mid, len - 0.08, 0.03, z, RAIL_H - 0.08);
+  put("metal", mid, len, 0.07, z + RAIL_H / 2, 0.05);
+}
+
+/** Slab, railings and some life (planters, a wood privacy screen) on a balcony or terrace. */
+function balcony(p: Parts, r: Rect, floorZ: number, outEdge: "y0" | "y1", style: BalconyStyle | "terrace", variant: number) {
   const w = r.x1 - r.x0;
   const d = r.y1 - r.y0;
-  p.box("slab", (r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2, floorZ + 0.08, w, d, 0.18);
-  const z = floorZ + 0.17 + RAIL_H / 2;
-  const y = outEdge === "y0" ? r.y0 + 0.04 : r.y1 - 0.04;
-  p.box("railGlass", (r.x0 + r.x1) / 2, y, z, w - 0.08, 0.03, RAIL_H - 0.08);
-  p.box("metal", (r.x0 + r.x1) / 2, y, z + RAIL_H / 2, w, 0.07, 0.05);
-  for (const edge of ["x0", "x1"] as const) {
-    if (closedEdges.includes(edge)) continue;
-    const x = edge === "x0" ? r.x0 + 0.04 : r.x1 - 0.04;
-    p.box("railGlass", x, (r.y0 + r.y1) / 2, z, 0.03, d - 0.08, RAIL_H - 0.08);
-    p.box("metal", x, (r.y0 + r.y1) / 2, z + RAIL_H / 2, 0.07, d, 0.05);
+  p.box(style === "terrace" ? "wood" : "slab", (r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2, floorZ + 0.08, w, d, 0.18);
+  const railStyle = style === "terrace" ? "glass" : style;
+  const yOut = outEdge === "y0" ? r.y0 + 0.04 : r.y1 - 0.04;
+  railing(p, railStyle, "y", yOut, r.x0, r.x1, floorZ);
+  // A wood privacy screen on one side of the bar-style balconies; railings elsewhere.
+  if (style === "bars") p.box("wood", r.x1 - 0.05, (r.y0 + r.y1) / 2, floorZ + 0.17 + 1.2, 0.06, d, 2.4);
+  else railing(p, railStyle, "x", r.x1 - 0.04, r.y0, r.y1, floorZ);
+  railing(p, railStyle, "x", r.x0 + 0.04, r.y0, r.y1, floorZ);
+
+  const yIn = outEdge === "y0" ? r.y0 + 0.35 : r.y1 - 0.35;
+  if (style === "terrace") {
+    // Planters along the railing, a lounger pair and a small table.
+    for (let x = r.x0 + 0.8; x < r.x1 - 0.6; x += 2.6) {
+      p.box("parapet", x, yIn, floorZ + 0.45, 1.1, 0.45, 0.55);
+      p.box("plant", x, yIn, floorZ + 0.85, 1.0, 0.4, 0.4);
+    }
+    const ly = (r.y0 + r.y1) / 2 + 0.2;
+    p.box("wood", r.x0 + w * 0.35, ly, floorZ + 0.35, 0.7, 1.9, 0.3);
+    p.box("wood", r.x0 + w * 0.35 + 0.95, ly, floorZ + 0.35, 0.7, 1.9, 0.3);
+    p.box("metal", r.x0 + w * 0.7, ly, floorZ + 0.55, 0.8, 0.8, 0.06);
+    return;
+  }
+  // Every third floor or so, a planter in a corner.
+  if (variant % 3 === 1) {
+    p.box("parapet", r.x0 + 0.45, yIn, floorZ + 0.42, 0.6, 0.45, 0.5);
+    p.box("plant", r.x0 + 0.45, yIn, floorZ + 0.8, 0.55, 0.42, 0.45);
   }
 }
 
@@ -147,8 +206,8 @@ export function floorDetails(block: BlockDef, floor: number): FloorDetails {
     if (Math.abs(r.y1 - block.depth) < EPS) wall(p, { axis: "y", at: r.y1, from: r.x0, to: r.x1, out: 1 }, z, { door: t.facade === "back" ? door : undefined });
     if (r.x0 < EPS) wall(p, { axis: "x", at: 0, from: r.y0, to: r.y1, out: -1 }, z, {});
     if (Math.abs(r.x1 - block.width) < EPS) wall(p, { axis: "x", at: block.width, from: r.y0, to: r.y1, out: 1 }, z, {});
-    if (top) balcony(p, b, z, "y0");
-    else balcony(p, b, z, t.facade === "front" ? "y0" : "y1");
+    if (top) balcony(p, b, z, "y0", "terrace", floor);
+    else balcony(p, b, z, t.facade === "front" ? "y0" : "y1", balconyStyle(block, i), floor + i);
   });
 
   // Stairwell glazing on the core where it meets the front façade, and an entrance with a canopy on the ground floor.

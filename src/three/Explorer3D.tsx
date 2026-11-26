@@ -14,11 +14,12 @@ import type { Explorer3DProps, SceneApi } from "@/lib/scene-contract";
 import { APT_BOXES, H, blockRotation, plateFor, roofOf, worldOfApartment, worldOfBlock, type AptBox } from "./layout";
 
 const C = {
-  facade: new THREE.Color("#f3f0ea"),
-  cladding: new THREE.Color("#b08f6f"),
+  facade: new THREE.Color("#efe5d6"),
+  accent: new THREE.Color("#d8b693"),
+  cladding: new THREE.Color("#9d7d62"),
   facadeDim: new THREE.Color("#dfe4ec"),
   glass: new THREE.Color("#50627d"),
-  plate: new THREE.Color("#e9e5de"),
+  plate: new THREE.Color("#ebe1d2"),
   ground: new THREE.Color("#b9c6a2"),
   paving: new THREE.Color("#e4e0d7"),
   path: new THREE.Color("#ebe7df"),
@@ -39,12 +40,16 @@ function sameApartment(a: ApartmentProps, b: ApartmentProps) {
   return a.box === b.box && a.selected === b.selected && a.hovered === b.hovered && a.onPick === b.onPick && a.onHover === b.onHover && sameLook(a.look, b.look);
 }
 
+// Vertical stacks in a sand-coloured render, so each façade has rhythm instead of one flat colour.
+const ACCENT_STACKS = new Set(["AC-typ-2", "AC-typ-3", "B-typ-2", "B-typ-5"]);
+
 function lookFor(box: AptBox, s: SceneState, matched: boolean, hovered: boolean): Look {
   const a = box.apt;
   if (!s.block) {
     // Overview: façades; apartments that don't match the filters turn pale.
     const top = a.rooms === 4;
-    return { color: matched ? (top ? C.cladding : C.facade) : C.facadeDim, opacity: matched ? 1 : 0.55, pickable: true, glass: matched || hovered };
+    const base = top ? C.cladding : ACCENT_STACKS.has(box.apt.template) ? C.accent : C.facade;
+    return { color: matched ? base : C.facadeDim, opacity: matched ? 1 : 0.55, pickable: true, glass: matched || hovered };
   }
   if (a.block !== s.block) return { color: C.facadeDim, opacity: 0.22, pickable: true, glass: false };
   if (s.floor !== null && a.floor > s.floor) return { color: C.facadeDim, opacity: 0.1, pickable: false, glass: false };
@@ -101,12 +106,16 @@ const Apartment = memo(function Apartment({ box, look, selected, hovered, onPick
 }, sameApartment);
 
 const DETAIL_MATERIAL: Record<DetailKind, { color: string; roughness: number; metalness: number; env: number; alpha?: number }> = {
-  glass: { color: "#7d96b0", roughness: 0.12, metalness: 0.55, env: 1.6 },
-  frame: { color: "#3a3f47", roughness: 0.5, metalness: 0.35, env: 0.6 },
-  railGlass: { color: "#bcd4e2", roughness: 0.05, metalness: 0.2, env: 1, alpha: 0.35 },
-  metal: { color: "#5f656d", roughness: 0.4, metalness: 0.6, env: 0.8 },
-  slab: { color: "#f7f5f1", roughness: 0.9, metalness: 0, env: 0.5 },
-  stone: { color: "#b9b1a3", roughness: 0.95, metalness: 0, env: 0.4 },
+  glass: { color: "#7f95a8", roughness: 0.12, metalness: 0.55, env: 1.6 },
+  // Bronze frames and metalwork, warm stone, wood and a sand-coloured render: a warmer palette than grey and white.
+  frame: { color: "#4d4036", roughness: 0.5, metalness: 0.35, env: 0.6 },
+  railGlass: { color: "#c9d8de", roughness: 0.05, metalness: 0.2, env: 1, alpha: 0.35 },
+  metal: { color: "#6f5c4a", roughness: 0.45, metalness: 0.55, env: 0.8 },
+  slab: { color: "#f4ede2", roughness: 0.9, metalness: 0, env: 0.5 },
+  stone: { color: "#b7a389", roughness: 0.95, metalness: 0, env: 0.4 },
+  wood: { color: "#a4734a", roughness: 0.8, metalness: 0, env: 0.4 },
+  parapet: { color: "#dcc0a0", roughness: 0.9, metalness: 0, env: 0.4 },
+  plant: { color: "#6e8c55", roughness: 1, metalness: 0, env: 0.2 },
 };
 const KINDS = Object.keys(DETAIL_MATERIAL) as DetailKind[];
 
@@ -458,7 +467,7 @@ export default function Explorer3D({ state, dispatch, matches, reducedMotion, on
         gl={{ antialias: true, powerPreference: "low-power", preserveDrawingBuffer: true }}
         style={{ touchAction: "none", cursor: hover ? "pointer" : "grab" }}
         onCreated={({ gl }) => {
-          gl.setClearColor("#e9edf3");
+          gl.setClearColor("#ece8e0");
           gl.domElement.addEventListener("webglcontextlost", (e) => {
             e.preventDefault();
             onError();
@@ -466,14 +475,15 @@ export default function Explorer3D({ state, dispatch, matches, reducedMotion, on
         }}
         onPointerMissed={() => setHover(null)}
       >
-        <fog attach="fog" args={["#e9edf3", 170, 330]} />
+        <fog attach="fog" args={["#ece8e0", 170, 330]} />
         <Environment />
-        <hemisphereLight args={["#ffffff", "#c2ccb4", 0.55]} />
+        <hemisphereLight args={["#fff2e1", "#c9c2a6", 0.6]} />
         <directionalLight
           ref={sun}
           // From the west-south-west, so shadows fall to the side of the blocks as seen from the default view.
           position={[-75, 85, 35]}
           intensity={3.2}
+          color="#ffe8cc"
           castShadow
           shadow-mapSize={[2048, 2048]}
           shadow-bias={-0.0004}

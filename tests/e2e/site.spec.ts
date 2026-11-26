@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 import { expectNoAxeViolations, open, apartments } from "./helpers";
 
 const sold = apartments.find((a) => a.status === "vandut")!.id;
-const ROUTES = ["/", "/apartamente", "/bloc/B", "/bloc/B/etaj/4", "/apartamente/B-4-03", `/apartamente/${sold}`, "/vizionare", "/despre-demo", "/confidentialitate"];
+const ROUTES = ["/", "/apartamente", "/bloc/B", "/bloc/B/etaj/4", "/apartamente/B-4-03", `/apartamente/${sold}`, "/apartamente/B-8-01", "/vizionare", "/despre-demo", "/confidentialitate"];
 
 for (const route of ROUTES) {
   test(`${route}: banner, noindex and no axe violations`, async ({ page }) => {

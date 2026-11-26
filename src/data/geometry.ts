@@ -19,7 +19,8 @@ type Slice = { kind: RoomKind; name: string; share: number } | { split: true; sh
 
 // Rooms are slices along the width, from the left edge. The last slice is split by depth into a bathroom
 // (away from the façade) and a hall (towards the corridor), so the rooms tile the rectangle exactly.
-const SLICES: Record<Rooms, Slice[]> = {
+// Studios and 2- and 3-room apartments: slices along the width. Penthouses have their own plan (penthouseRooms).
+const SLICES: Record<1 | 2 | 3, Slice[]> = {
   1: [{ kind: "living", name: "Living cu loc de dormit", share: 0.65 }, { split: true, share: 0.35 }],
   2: [
     { kind: "living", name: "Living + bucătărie", share: 0.5 },
@@ -32,22 +33,39 @@ const SLICES: Record<Rooms, Slice[]> = {
     { kind: "dormitor", name: "Dormitor 2", share: 0.2 },
     { split: true, share: 0.15 },
   ],
-  4: [
-    { kind: "living", name: "Living + bucătărie", share: 0.34 },
-    { kind: "dormitor", name: "Dormitor matrimonial", share: 0.18 },
-    { kind: "dormitor", name: "Dormitor 2", share: 0.18 },
-    { kind: "dormitor", name: "Dormitor 3", share: 0.18 },
-    { split: true, share: 0.12 },
-  ],
 };
 
 const r2 = (n: number) => Math.round(n * 1000) / 1000;
 
-function splitRooms(rooms: Rooms, x0: number, y0: number, x1: number, y1: number, facade: "front" | "back"): Room[] {
+/** Penthouses get a proper two-row plan: the living room and the master bedroom open onto the terrace (the front
+ * row), with two bedrooms, the bathroom and the hall behind. The rooms still tile the footprint exactly. */
+function penthouseRooms(x0: number, y0: number, x1: number, y1: number, mirror: boolean): Room[] {
+  const w = x1 - x0;
+  const mid = r2(y0 + (y1 - y0) * 0.56);
+  const back = r2((mid + y1) / 2);
+  // Measured from the outer (gable) side, so the two penthouses on a floor mirror each other round the core.
+  const at = (share: number) => (mirror ? r2(x1 - w * share) : r2(x0 + w * share));
+  const span = (a: number, b: number): [number, number] => (mirror ? [at(b), at(a)] : [at(a), at(b)]);
+  const room = (kind: RoomKind, name: string, [xa, xb]: [number, number], ya: number, yb: number): Room => ({ kind, name, polygon: rect(xa, ya, xb, yb) });
+  return [
+    room("living", "Living + bucătărie", span(0, 0.6), y0, mid),
+    room("dormitor", "Dormitor matrimonial", span(0.6, 1), y0, mid),
+    room("dormitor", "Dormitor 2", span(0, 0.36), mid, y1),
+    room("dormitor", "Dormitor 3", span(0.36, 0.72), mid, y1),
+    room("hol", "Hol", span(0.72, 1), mid, back),
+    room("baie", "Baie", span(0.72, 1), back, y1),
+  ];
+}
+
+function splitRooms(rooms: Rooms, x0: number, y0: number, x1: number, y1: number, facade: "front" | "back", mirror = false): Room[] {
+  if (rooms === 4) {
+    // The terrace fills the setback in front of the penthouse, across its full width.
+    return [...penthouseRooms(x0, y0, x1, y1, mirror), { kind: "terasa", name: "Terasă", polygon: rect(x0, 0, x1, y0) }];
+  }
   const w = x1 - x0;
   const parts: Room[] = [];
   let x = x0;
-  const slices = SLICES[rooms];
+  const slices = SLICES[rooms as 1 | 2 | 3];
   slices.forEach((s, i) => {
     const xe = i === slices.length - 1 ? x1 : r2(x + w * s.share);
     if ("split" in s) {
@@ -61,25 +79,16 @@ function splitRooms(rooms: Rooms, x0: number, y0: number, x1: number, y1: number
     }
     x = xe;
   });
-  // Balcony or terrace: 60% of the width, centred on the living room side, sticking out of the façade.
+  // Balcony: 60% of the width, on the living room side, sticking out of the façade.
   const bw = r2(w * 0.6);
-  const bx0 = x0;
-  const outKind: RoomKind = rooms === 4 ? "terasa" : "balcon";
-  const outName = rooms === 4 ? "Terasă" : "Balcon";
-  if (rooms === 4) {
-    // Penthouses are set back from the front; their terrace fills the setback across the full width.
-    parts.push({ kind: outKind, name: outName, polygon: rect(x0, 0, x1, y0) });
-  } else if (facade === "front") {
-    parts.push({ kind: outKind, name: outName, polygon: rect(bx0, y0 - BALCONY_DEPTH, bx0 + bw, y0) });
-  } else {
-    parts.push({ kind: outKind, name: outName, polygon: rect(bx0, y1, bx0 + bw, y1 + BALCONY_DEPTH) });
-  }
+  if (facade === "front") parts.push({ kind: "balcon", name: "Balcon", polygon: rect(x0, y0 - BALCONY_DEPTH, x0 + bw, y0) });
+  else parts.push({ kind: "balcon", name: "Balcon", polygon: rect(x0, y1, x0 + bw, y1 + BALCONY_DEPTH) });
   return parts;
 }
 
-function apt(key: string, rooms: Rooms, x0: number, row: [number, number], x1: number, facade: "front" | "back"): ApartmentTemplate {
+function apt(key: string, rooms: Rooms, x0: number, row: [number, number], x1: number, facade: "front" | "back", mirror = false): ApartmentTemplate {
   const [y0, y1] = row;
-  return { key, rooms, footprint: rect(x0, y0, x1, y1), facade, parts: splitRooms(rooms, x0, y0, x1, y1, facade) };
+  return { key, rooms, footprint: rect(x0, y0, x1, y1), facade, parts: splitRooms(rooms, x0, y0, x1, y1, facade, mirror) };
 }
 
 // Blocks A and C: 24 × 13.5 m, the stair and lift core at x 12–14 on the front and x 20–24 at the back.
@@ -113,7 +122,7 @@ function topFloor(prefix: string, width: number): FloorTemplate {
   const row: [number, number] = [SETBACK, DEPTH];
   return {
     id: `${prefix}-top`,
-    apartments: [apt(`${prefix}-top-1`, 4, 0, row, mid - 1, "front"), apt(`${prefix}-top-2`, 4, mid + 1, row, width, "front")],
+    apartments: [apt(`${prefix}-top-1`, 4, 0, row, mid - 1, "front"), apt(`${prefix}-top-2`, 4, mid + 1, row, width, "front", true)],
   };
 }
 

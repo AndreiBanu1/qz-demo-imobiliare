@@ -8,8 +8,10 @@ Run on a production build (`npm run build`, without the test hook), with Chrome 
 
 | Page | Device | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS | 3D loaded |
 |---|---|---|---|---|---|---|---|---|---|
-| `/` | mobile | 100 | 100 | 100 | 66 | 1.9 s | 15 ms | 0 | no |
-| `/` | desktop | 100 | 100 | 100 | 66 | 0.4 s | 20 ms | 0 | yes, after idle |
+| `/` | mobile | 100 | 100 | 100 | 66 | 1.9 s | 0 ms | 0 | no |
+| `/` | desktop | 100 | 100 | 100 | 66 | 0.5 s | 28 ms | 0 | yes, after idle |
+| `/apartamente/B-8-01` (penthouse) | mobile | 100 | 100 | 100 | 63 | 0.8 s | 0 ms | 0 | no |
+| `/apartamente/B-8-01` (penthouse) | desktop | 100 | 100 | 100 | 63 | 0.2 s | 0 ms | 0 | no, not until scrolled to |
 | `/bloc/B/etaj/4` | mobile | 100 | 100 | 100 | 63 | 0.8 s | 0 ms | 0 | no |
 | `/bloc/B/etaj/4` | desktop | 100 | 100 | 100 | 63 | 0.2 s | 0 ms | 0 | no |
 | `/apartamente/B-4-03` | mobile | 100 | 100 | 100 | 63 | 0.8 s | 0 ms | 0 | no |
@@ -28,15 +30,15 @@ Run on a production build (`npm run build`, without the test hook), with Chrome 
 
 | What | gzip | Limit |
 |---|---|---|
-| JavaScript on first paint (the entry chunk; no modulepreload of the 3D) | 101.4 KB | 120 KB |
-| The `scene3d` chunk (three, react-three-fiber, the scene) | 254.1 KB | 300 KB |
+| JavaScript on first paint (the entry chunk; no modulepreload of the 3D) | 102.2 KB | 120 KB |
+| The `scene3d` chunk (three, react-three-fiber, both 3D views) | 257.3 KB | 300 KB |
 | CSS | 4.8 KB | 25 KB |
-| Overview picture, desktop size (WebP) | 81.0 KB | 120 KB |
+| Overview picture, desktop size (WebP) | 87.8 KB | 120 KB |
 
 ## Automated tests
 
-- **Vitest:** 86 passed, in 8 files (geometry, inventory, format, filters, scene state, the form's function and schema, prerendered markup).
-- **Playwright 1.64.1:** 66 passed, 0 failed, 0 flaky, twice in a row (about 35 s each). The runs were against a test build (`npm run build:test`) served by `wrangler pages dev`, with Turnstile's always-pass test keys. Projects: `desktop` (1280 × 860, software WebGL) and `phone` (375 × 812, touch).
+- **Vitest:** 104 passed, in 9 files (geometry, inventory, format, filters, scene state, the form's function and schema, prerendered markup).
+- **Playwright 1.64.1:** 73 passed, 0 failed, 0 flaky, twice in a row (about 41 s each). The runs were against a test build (`npm run build:test`) served by `wrangler pages dev`, with Turnstile's always-pass test keys. Projects: `desktop` (1280 × 860, software WebGL) and `phone` (375 × 812, touch).
   - Every route type: banner, `noindex` meta and header, and **axe with no violations of any impact** (WCAG 2.1 A/AA plus best practices).
   - Keyboard only: from `/` to a sent viewing request through the 2D controls. One step, picking an option inside the native day `<select>`, uses `selectOption`, because macOS headless Chromium doesn't open a native select with the arrow keys.
   - The 3D: it loads after idle; a real canvas click on block B and then on apartment B-4-02 selects them; filters change the matches; the back button; a stale deep link; a narrow window doesn't auto-load; no WebGL and a failed chunk both show the fallback.
@@ -79,3 +81,17 @@ The blocks went from plain boxes to modelled buildings, still all in code (`src/
 - **Light:** real-time shadows, and reflections from an environment generated in code (three's `RoomEnvironment`)
 
 The first version cost the desktop home page 72 points (911 ms of blocking time), because it built about 3,500 small box geometries during the React render. Writing their vertices straight into typed arrays brought it back to 100 (about 20 ms of blocking time, on two runs). The 3D chunk grew by 3.2 KB; the poster went from 42 to 81 KB.
+
+## Warmer façades and the penthouse in 3D (2026-11-26)
+
+- **Warmer palette:**
+  - cream render, with sand-coloured vertical accent stacks
+  - bronze frames and metalwork, warm stone, a muted wood-tone penthouse floor
+  - warmer light
+- **Balconies:** three railing styles, glass, a solid sand parapet and bronze bars with a wood privacy screen. Each vertical stack keeps one style. Some balconies have planters, and the penthouse terraces have a wood deck, planters and loungers.
+- **Penthouse plan:** the penthouses got a proper two-row layout. The living room and master bedroom open onto the terrace, with two bedrooms, the bathroom and the hall behind; before, the rooms were 2 m-wide strips. Usable and terrace areas, and so prices, are unchanged: `inventory.json` didn't change.
+- **Penthouse 3D view:** each penthouse page has a "Penthouse-ul în 3D" section, a turnable dollhouse built from the plan:
+  - floors per room, walls cut at dollhouse height (from `src/core/walls.ts`, with a door between every pair of neighbouring rooms), glazed façades
+  - simple furniture and the terrace
+  - room names and areas floating over it
+  - It loads from the same `scene3d` chunk as the explorer, once a third of its box is on screen (desktop) or on a tap (phones). A first version loaded on idle and cost the penthouse page 7 Lighthouse points on desktop.

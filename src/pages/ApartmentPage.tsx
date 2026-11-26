@@ -8,6 +8,7 @@ import { ApartmentPlanSvg } from "@/components/plans";
 import { StatusBadge } from "@/components/status";
 import { PageTitle } from "@/components/chrome";
 import { ResultCards } from "@/components/filters";
+import UnitShell from "@/components/UnitShell";
 import { Crumbs } from "./Building";
 import NotFound from "./NotFound";
 
@@ -49,6 +50,15 @@ export default function ApartmentPage() {
               Plan orientativ. Fațada principală e spre {orientationLabel(a.orientation)}.
             </figcaption>
           </figure>
+          {a.rooms === 4 && (
+            <section id="vedere-3d" aria-labelledby="unit3d-title" className="scroll-mt-6">
+              <h2 id="unit3d-title" className="mb-1 text-2xl font-semibold">
+                Penthouse-ul în 3D
+              </h2>
+              <p className="mb-3 text-sm text-ink-700">Mobilierul e orientativ, ca să arate cum se pot folosi camerele.</p>
+              <UnitShell a={a} />
+            </section>
+          )}
           <section aria-labelledby="rooms-title">
             <h2 id="rooms-title" className="mb-3 text-2xl font-semibold">
               Camerele

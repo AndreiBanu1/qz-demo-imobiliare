@@ -33,3 +33,14 @@ test("no horizontal scroll on any main page", async ({ page }) => {
     expect(overflow, route).toBeLessThanOrEqual(0);
   }
 });
+
+test("on a phone the penthouse 3D loads only when asked", async ({ page }) => {
+  const chunks: string[] = [];
+  page.on("request", (r) => r.url().includes("/assets/scene3d-") && chunks.push(r.url()));
+  await open(page, "/apartamente/A-6-02");
+  await page.waitForTimeout(2000);
+  expect(chunks).toHaveLength(0);
+  await page.getByRole("button", { name: "Vezi penthouse-ul în 3D" }).tap();
+  await expect(page.locator("[data-unit-ready]")).toBeAttached({ timeout: 30_000 });
+  expect(chunks).toHaveLength(1);
+});

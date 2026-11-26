@@ -1,7 +1,7 @@
 // The explorer (spec §7): the overview picture, the buttons that drive the selection, the floor plan and the
 // apartment card, and the lazily loaded 3D view. Everything here works without the 3D: the buttons and the plan
 // are the 2D path (spec §7.5). The 3D chunk is reached only through the dynamic import() below.
-import { Component, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { Link } from "react-router-dom";
 import { countLabel, floorLabel, floorName, formatArea, roomsLabel, statusLabel } from "@/core/format";
 import type { BlockId } from "@/core/types";
@@ -16,6 +16,7 @@ import { copy } from "@/copy";
 import { FloorPlanSvg } from "./plans";
 import { ApartmentCard } from "./apartment-card";
 import { Legend } from "./status";
+import { SceneBoundary } from "./SceneBoundary";
 
 type Mode = "poster" | "loading" | "ready" | "failed";
 
@@ -30,21 +31,6 @@ const Icon = ({ d }: { d: string }) => (
     <path d={d} />
   </svg>
 );
-
-/** Any error inside the 3D view (a context that can't be created, a three.js throw) falls back to the picture. */
-class SceneBoundary extends Component<{ onError: () => void; children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  componentDidCatch(error: unknown) {
-    console.error(error);
-    this.props.onError();
-  }
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
 
 const CANVAS_LABEL =
   "Model 3D al ansamblului Dealul Teilor, cu blocurile A, B și C. Folosește butoanele de sub model sau lista de apartamente pentru aceleași informații.";
@@ -137,7 +123,7 @@ export default function ExplorerShell({ matches }: { matches: Set<string> }) {
       <h2 id="explorer-title" className="sr-only">
         Explorează ansamblul
       </h2>
-      <div ref={stage} className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-ink-100 bg-[#e9edf3] sm:aspect-[16/10]" data-mode={mode}>
+      <div ref={stage} className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-ink-100 bg-[#ece8e0] sm:aspect-[16/10]" data-mode={mode}>
         <picture>
           <source type="image/webp" srcSet="/model/ansamblu-800.webp 800w, /model/ansamblu-1600.webp 1600w" sizes="(min-width: 1024px) 60vw, 100vw" />
           <img

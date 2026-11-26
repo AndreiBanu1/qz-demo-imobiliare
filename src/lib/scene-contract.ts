@@ -22,3 +22,12 @@ export type Explorer3DProps = {
   /** Accessible name of the canvas (spec §7.3). */
   label: string;
 };
+
+export type UnitView3DProps = {
+  apartmentId: string;
+  reducedMotion: boolean;
+  onReady: () => void;
+  onError: () => void;
+  /** Accessible name of the canvas. */
+  label: string;
+};

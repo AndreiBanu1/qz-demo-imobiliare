@@ -122,3 +122,43 @@ test("floors faded above a lower selection become clickable again", async ({ pag
   await page.mouse.click(pt!.x, pt!.y);
   await expect(page).toHaveURL(/ap=B-6-02/);
 });
+
+test.describe("penthouse 3D view", () => {
+  test("a penthouse page loads its 3D model once scrolled near, from the shared chunk", async ({ page }) => {
+    const chunks: string[] = [];
+    page.on("request", (r) => r.url().includes("/assets/scene3d-") && chunks.push(r.url()));
+    await open(page, "/apartamente/B-8-01");
+    await page.waitForTimeout(1500);
+    expect(chunks, "not before the section is near the viewport").toHaveLength(0);
+    await page.getByRole("heading", { name: "Penthouse-ul în 3D" }).scrollIntoViewIfNeeded();
+    await expect(page.locator("[data-unit-ready]")).toBeAttached({ timeout: 30_000 });
+    await expect(page.getByRole("img", { name: /Model 3D al penthouse-ului B-8-01/ })).toBeVisible();
+    expect(chunks).toHaveLength(1);
+  });
+
+  test("other apartments have no 3D section", async ({ page }) => {
+    await open(page, "/apartamente/B-4-03");
+    await expect(page.getByRole("heading", { name: "Penthouse-ul în 3D" })).toHaveCount(0);
+  });
+
+  test("the penthouse card in the explorer links to the 3D view", async ({ page }) => {
+    await open(page, "/?ap=B-8-01");
+    await page.getByRole("article", { name: "Apartament B-8-01" }).getByRole("link", { name: "Penthouse-ul în 3D" }).click();
+    await expect(page).toHaveURL(/\/apartamente\/B-8-01#vedere-3d$/);
+  });
+
+  test("without WebGL it explains and the plan stays", async ({ page }) => {
+    await page.addInitScript(() => {
+      const orig = HTMLCanvasElement.prototype.getContext;
+      // @ts-expect-error test override
+      HTMLCanvasElement.prototype.getContext = function (type: string, ...rest: unknown[]) {
+        if (type === "webgl" || type === "webgl2") return null;
+        return orig.call(this, type, ...rest);
+      };
+    });
+    await open(page, "/apartamente/B-8-01");
+    await page.getByRole("heading", { name: "Penthouse-ul în 3D" }).scrollIntoViewIfNeeded();
+    await expect(page.getByText("Vederea 3D nu poate fi afișată pe acest dispozitiv.")).toBeVisible();
+    await expect(page.getByRole("img", { name: /Planul apartamentului B-8-01/ })).toBeVisible();
+  });
+});

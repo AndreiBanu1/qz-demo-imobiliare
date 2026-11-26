@@ -60,6 +60,11 @@ export function ApartmentCard({ a, headingLevel = 3 }: { a: Apartment; headingLe
         <Link to={apartmentPath(a.id)} className="btn-ghost">
           Vezi apartamentul
         </Link>
+        {a.rooms === 4 && (
+          <Link to={`${apartmentPath(a.id)}#vedere-3d`} className="btn-ghost">
+            Penthouse-ul în 3D
+          </Link>
+        )}
         {a.status !== "vandut" && (
           <Link to={viewingPath(a.id)} className="btn-primary">
             Programează o vizionare
