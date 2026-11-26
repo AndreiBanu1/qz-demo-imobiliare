@@ -55,7 +55,7 @@ The very first build before a poster exists needs `POSTER_BOOTSTRAP=1`.
 
 ## Deploy
 
-Live at https://dealul-teilor-demo.pages.dev since 2026-11-26, as a direct upload from this machine (no GitHub repo yet). What is set up on Cloudflare:
+Live at https://dealul-teilor-demo.pages.dev since 2026-11-26, as a direct upload from this machine with `npm run deploy`. The code is at https://github.com/AndreiBanu1/qz-demo-imobiliare; CI (`.github/workflows/ci.yml`) runs lint, unit tests, the build and Playwright on every push, but doesn't deploy. What is set up on Cloudflare:
 
 - Pages project `dealul-teilor-demo`, production branch `main`.
 - KV namespace `dealul-teilor-vizionari` (id in `wrangler.toml`), bound as `VIZIONARI`.
@@ -69,7 +69,7 @@ VITE_TURNSTILE_SITE_KEY=0x4AAAAAAGT5Q48hFe3tANa9 npm run deploy
 
 `check-deploy-env` refuses a missing key or a Turnstile test key, before and after the build.
 
-Still to do: a GitHub repo for CI (`.github/workflows/ci.yml`), and one form send by a person from a real phone (the live Turnstile gives automated Chromium no token). The live results are in `docs/rezultate/2026-11-26/rezumat.md`.
+Still to do: one form send by a person from a real phone (the live Turnstile gives automated Chromium no token). The live results are in `docs/rezultate/2026-11-26/rezumat.md`.
 
 ## Local results
 

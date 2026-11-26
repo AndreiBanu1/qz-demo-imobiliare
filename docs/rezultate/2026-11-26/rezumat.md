@@ -51,4 +51,4 @@ Chrome for Testing 158 in `--headless=new`. Mobile uses Lighthouse's default thr
 ## Not run against the live URL
 
 - **Playwright:** the suite runs against a local test build with Turnstile's always-pass test keys (73 passed twice, see `../local-2026-11-25/rezumat.md`). Against the live site, the form tests can't get a token, by design.
-- **CI:** there's no GitHub repo yet, so `.github/workflows/ci.yml` hasn't run.
+- **CI:** the first run on GitHub ([run 45844594092](https://github.com/AndreiBanu1/qz-demo-imobiliare/actions/runs/45844594092), Ubuntu) passed: lint, 104 unit tests and 73 Playwright tests, in 4 min.
