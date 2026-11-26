@@ -1,0 +1,2651 @@
+{
+  "date": "2026-11-26T09:20:36.567Z",
+  "pages": [
+    {
+      "path": "/",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "path": "/apartamente",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 45,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-0-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-0-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-0-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-0-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-1-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-1-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-1-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-1-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-2-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-2-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-2-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-2-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-3-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-3-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-3-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-3-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-4-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-4-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-4-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-4-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-5-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-5-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-5-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-5-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-6-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 45,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-6-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 45,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-0-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-0-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-0-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-0-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-0-05",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-0-06",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-1-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-1-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-1-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-1-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-1-05",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-1-06",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-2-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-2-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-2-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-2-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-2-05",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-2-06",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-3-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-3-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-3-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-3-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-3-05",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-3-06",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-4-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-4-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-4-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-4-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-4-05",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-4-06",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-5-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-5-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-5-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-5-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-5-05",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-5-06",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-6-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-6-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-6-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-6-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-6-05",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-6-06",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-7-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-7-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-7-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-7-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-7-05",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-7-06",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-8-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 45,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-8-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 45,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-0-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-0-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-0-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-0-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-1-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-1-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-1-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-1-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-2-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-2-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-2-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-2-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-3-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-3-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-3-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-3-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-4-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-4-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-4-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-4-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-5-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-5-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-5-03",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-5-04",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-6-01",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 45,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-6-02",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 45,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/A",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "path": "/bloc/A/etaj/1",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/A/etaj/2",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/A/etaj/3",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/A/etaj/4",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/A/etaj/5",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/A/etaj/6",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/A/etaj/p",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/1",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/2",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/3",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/4",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/5",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/6",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/7",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/8",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/p",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/C",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "path": "/bloc/C/etaj/1",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/C/etaj/2",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/C/etaj/3",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/C/etaj/4",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/C/etaj/5",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/C/etaj/6",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/C/etaj/p",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/confidentialitate",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 27,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "path": "/despre-demo",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 29,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "path": "/vizionare",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 41,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "path": "/nu-exista",
+      "viewport": "375",
+      "axe": "4.14.1",
+      "passes": 27,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "path": "/",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 45,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-0-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-0-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-0-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-0-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-1-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-1-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-1-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-1-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-2-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-2-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-2-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-2-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-3-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-3-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-3-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-3-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-4-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-4-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-4-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-4-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-5-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-5-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-5-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-5-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-6-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 45,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/A-6-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 45,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-0-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-0-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-0-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-0-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-0-05",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-0-06",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-1-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-1-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-1-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-1-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-1-05",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-1-06",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-2-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-2-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-2-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-2-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-2-05",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-2-06",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-3-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-3-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-3-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-3-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-3-05",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-3-06",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-4-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-4-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-4-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-4-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-4-05",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-4-06",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-5-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-5-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-5-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-5-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-5-05",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-5-06",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-6-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-6-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-6-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-6-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-6-05",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-6-06",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-7-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-7-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-7-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-7-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-7-05",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-7-06",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-8-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 45,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/B-8-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 45,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-0-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-0-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-0-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-0-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-1-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-1-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-1-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-1-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-2-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-2-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-2-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-2-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-3-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-3-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-3-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-3-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-4-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-4-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-4-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-4-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-5-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-5-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-5-03",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-5-04",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 44,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-6-01",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 45,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/apartamente/C-6-02",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 45,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/A",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 35,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "path": "/bloc/A/etaj/1",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/A/etaj/2",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/A/etaj/3",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/A/etaj/4",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/A/etaj/5",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/A/etaj/6",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/A/etaj/p",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 35,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/1",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/2",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/3",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/4",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/5",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/6",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/7",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/8",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/B/etaj/p",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/C",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 35,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "path": "/bloc/C/etaj/1",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/C/etaj/2",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/C/etaj/3",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/C/etaj/4",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/C/etaj/5",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/C/etaj/6",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/bloc/C/etaj/p",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 36,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "path": "/confidentialitate",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 27,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "path": "/despre-demo",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 29,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "path": "/vizionare",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 41,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "path": "/nu-exista",
+      "viewport": "1280",
+      "axe": "4.14.1",
+      "passes": 27,
+      "incomplete": [],
+      "violations": []
+    }
+  ]
+}

@@ -2,8 +2,7 @@ name = "dealul-teilor-demo"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-10-30"
 
-# Viewing requests (spec §9.3). The real namespace is created at deploy time (plan Task 10), with the user's
-# go-ahead; until then `wrangler pages dev` uses a local namespace under .wrangler/.
+# Viewing requests (spec §9.3). The namespace "dealul-teilor-vizionari", created on 2026-11-26.
 [[kv_namespaces]]
 binding = "VIZIONARI"
-id = "local-only-replace-at-deploy"
+id = "e3bff6c964fa489390c0fd13003c0ee5"

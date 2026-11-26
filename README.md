@@ -53,19 +53,23 @@ The very first build before a poster exists needs `POSTER_BOOTSTRAP=1`.
 
 **Local Turnstile:** `.dev.vars.example` holds Cloudflare's always-pass test secret, and the build falls back to the test site key. The form tests need network access to `challenges.cloudflare.com`.
 
-## Deploy (needs the owner's go-ahead)
+## Deploy
 
-Nothing is deployed yet. Plan Task 10:
+Live at https://dealul-teilor-demo.pages.dev since 2026-11-26, as a direct upload from this machine (no GitHub repo yet). What is set up on Cloudflare:
 
-1. Create the GitHub repo `AndreiBanu1/qz-demo-imobiliare` and push. CI (`.github/workflows/ci.yml`) runs lint, unit tests, the build and Playwright.
-2. Create the Pages project `dealul-teilor-demo` and the KV namespace `VIZIONARI`. Put its id in `wrangler.toml`, replacing `local-only-replace-at-deploy`.
-3. Create a Turnstile widget for `dealul-teilor-demo.pages.dev`, then run `wrangler pages secret put TURNSTILE_SECRET`.
-4. Run `VITE_TURNSTILE_SITE_KEY=<real key> npm run deploy`. `check-deploy-env` refuses a test key.
-5. Live checks:
-   - the banner and `X-Robots-Tag` on a page, a static file and the function
-   - one form send by a person (the live Turnstile gives automated Chromium no token)
-   - Lighthouse, axe and Playwright against the live URL
-6. Fill in `src/content/rezultate.ts` with the live results and deploy again.
+- Pages project `dealul-teilor-demo`, production branch `main`.
+- KV namespace `dealul-teilor-vizionari` (id in `wrangler.toml`), bound as `VIZIONARI`.
+- Turnstile widget „Dealul Teilor demo” for `dealul-teilor-demo.pages.dev`, managed mode, site key `0x4AAAAAAGT5Q48hFe3tANa9` (public). Its secret is the Pages secret `TURNSTILE_SECRET`; it is not in the repo.
+
+To deploy again:
+
+```bash
+VITE_TURNSTILE_SITE_KEY=0x4AAAAAAGT5Q48hFe3tANa9 npm run deploy
+```
+
+`check-deploy-env` refuses a missing key or a Turnstile test key, before and after the build.
+
+Still to do: a GitHub repo for CI (`.github/workflows/ci.yml`), and one form send by a person from a real phone (the live Turnstile gives automated Chromium no token). The live results are in `docs/rezultate/2026-11-26/rezumat.md`.
 
 ## Local results
 
