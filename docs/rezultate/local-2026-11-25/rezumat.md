@@ -1,4 +1,4 @@
-# Local measurements before launch (2026-11-25, re-run after the review fixes on 2026-11-26)
+# Local measurements before launch (2026-11-25, re-run on 2026-11-26 after the review fixes and the realistic façades)
 
 **Local, înainte de lansare.** These runs are against `wrangler pages dev` on `http://localhost:8789`, not the live URL. They aren't published on `/despre-demo`, which waits for the live runs (spec §10.3, plan Task 10).
 
@@ -8,8 +8,8 @@ Run on a production build (`npm run build`, without the test hook), with Chrome 
 
 | Page | Device | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS | 3D loaded |
 |---|---|---|---|---|---|---|---|---|---|
-| `/` | mobile | 100 | 100 | 100 | 66 | 1.7 s | 4 ms | 0 | no |
-| `/` | desktop | 100 | 100 | 100 | 66 | 0.4 s | 0 ms | 0 | yes, after idle |
+| `/` | mobile | 100 | 100 | 100 | 66 | 1.9 s | 15 ms | 0 | no |
+| `/` | desktop | 100 | 100 | 100 | 66 | 0.4 s | 20 ms | 0 | yes, after idle |
 | `/bloc/B/etaj/4` | mobile | 100 | 100 | 100 | 63 | 0.8 s | 0 ms | 0 | no |
 | `/bloc/B/etaj/4` | desktop | 100 | 100 | 100 | 63 | 0.2 s | 0 ms | 0 | no |
 | `/apartamente/B-4-03` | mobile | 100 | 100 | 100 | 63 | 0.8 s | 0 ms | 0 | no |
@@ -29,9 +29,9 @@ Run on a production build (`npm run build`, without the test hook), with Chrome 
 | What | gzip | Limit |
 |---|---|---|
 | JavaScript on first paint (the entry chunk; no modulepreload of the 3D) | 101.4 KB | 120 KB |
-| The `scene3d` chunk (three, react-three-fiber, the scene) | 250.9 KB | 300 KB |
+| The `scene3d` chunk (three, react-three-fiber, the scene) | 254.1 KB | 300 KB |
 | CSS | 4.8 KB | 25 KB |
-| Overview picture, desktop size (WebP) | 42.0 KB | 120 KB |
+| Overview picture, desktop size (WebP) | 81.0 KB | 120 KB |
 
 ## Automated tests
 
@@ -69,3 +69,13 @@ A fresh reviewer read the whole build and found 12 issues. All were fixed, then 
   - function responses send `nosniff`
   - the daily-cap counter is written before the record
   - the unused react-hook-form is removed
+
+## Realistic façades (2026-11-26)
+
+The blocks went from plain boxes to modelled buildings, still all in code (`src/three/details.ts`) with no model files or textures:
+
+- **Façades:** windows with frames and mullions on every outside wall, balcony doors, and balconies and terraces with glass railings
+- **Building parts:** slab lines between floors, a stone plinth, a clad penthouse floor, roof parapets, lift housing and plant, and entrance canopies
+- **Light:** real-time shadows, and reflections from an environment generated in code (three's `RoomEnvironment`)
+
+The first version cost the desktop home page 72 points (911 ms of blocking time), because it built about 3,500 small box geometries during the React render. Writing their vertices straight into typed arrays brought it back to 100 (about 20 ms of blocking time, on two runs). The 3D chunk grew by 3.2 KB; the poster went from 42 to 81 KB.
