@@ -9,7 +9,7 @@ It is demo 5 in Quality Zone's proof-of-work roadmap (`~/Documents/Proiecte/qual
 
 > Site demonstrativ realizat de Quality Zone. Cadran Rezidențial și Dealul Teilor sunt nume inventate. Proiectul nu există. Prețurile sunt ilustrative, fără TVA.
 
-**Before launch:** check both names by hand on termene.ro and ONRC. A web search on 2026-11-25 found no developer, company or project with either name. „Arcada Rezidențial” was dropped because it was too close to Arcada Imobiliare SRL.
+**Names:** a web search on 2026-11-25 found no developer, company or project with either name, and the owner checked both on termene.ro and ONRC on 2026-11-29. „Arcada Rezidențial” was dropped because it was too close to Arcada Imobiliare SRL.
 
 ## What's in it
 
